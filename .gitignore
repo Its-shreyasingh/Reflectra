@@ -1,0 +1,27 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Dependencies & Build artifacts
+node_modules/
+frontend/dist/
+frontend/.vite/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+~$*
+*.tsbuildinfo
+
+# Logs & temp
+*.log
+logs/
+tmp/
