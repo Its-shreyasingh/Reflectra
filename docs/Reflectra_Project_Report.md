@@ -1,576 +1,647 @@
 # MAJOR PROJECT REPORT
 
-## REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking
+on
 
-Submitted in partial fulfillment of the requirements for the award of the degree of  
-**BACHELOR OF TECHNOLOGY**  
-in  
+**REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking**
+
+Submitted in partial fulfilment of the requirements for the award of the degree of
+
+**BACHELOR OF TECHNOLOGY**
+
+in
+
 **COMPUTER SCIENCE AND ENGINEERING**
 
 **Submitted By:**  
-`[STUDENT NAME]` (`[ROLL NUMBER]`)
+Shreya Singh (23BCON1424)  
+Kavya Sharma (23BCON1383)
 
 **Under the Supervision of:**  
-`[GUIDE NAME]` (`[DESIGNATION]`)
+Mr. Abhinav Kumar
 
-**Department of Computer Science and Engineering**  
-**JECRC University, Jaipur**  
-**Session: 2025–26**  
-**Submission Date:** `[SUBMISSION DATE]`
-
----
-
-## CERTIFICATE
-
-This is to certify that the Major Project titled **"REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking"** has been successfully completed by **`[STUDENT NAME]` (`[ROLL NUMBER]`)** under my supervision during the B.Tech. (CSE) program at **JECRC University, Jaipur**.
-
-- **Project Guide Signature:** ___________________________  
-  Name: `[GUIDE NAME]`  
-  Designation: `[DESIGNATION]`
-- **Head of Department (CSE):** ___________________________  
-- **Dean, School of Engineering:** ___________________________
+Department of Computer Science and Engineering  
+JECRC University, Jaipur  
+Session: 2025–26
 
 ---
 
 ## DECLARATION
 
-I, **`[STUDENT NAME]`**, certify that my major project work embodied in this report entitled **"REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking"** is my own bonafide work carried out under the supervision of **`[GUIDE NAME]`** at the Department of Computer Science and Engineering, JECRC University, Jaipur. The work is original and has not been submitted earlier as a whole or in part for the award of any degree or diploma at this or any other institution or university in India or abroad.
+We, Shreya Singh and Kavya Sharma, certify that the major project work embodied in this report, entitled **"REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking"**, is our own bona fide work, carried out by us under the supervision of Mr. Abhinav Kumar (Guide) in the Department of Computer Science and Engineering, JECRC University, Jaipur. The work is original and has not been submitted earlier, as a whole or in part, for the award of any degree or diploma at this or any other institution or university in India or abroad. All third-party libraries, models, APIs and publications used in the work have been acknowledged in the text and in the list of references.
 
 - **Date:** `[SUBMISSION DATE]`
 - **Place:** Jaipur
-- **Signature of Student:** ___________________________  
-  `[STUDENT NAME]` (`[ROLL NUMBER]`)
+- **Signature of Students:** ___________________________  
+  Shreya Singh (Reg. No. 23BCON1424)  
+  Kavya Sharma (Reg. No. 23BCON1383)
+- **Counter Signature:** ___________________________  
+  Mr. Abhinav Kumar (Guide)
+
+---
+
+## CERTIFICATE
+
+This is to certify that the Major Project titled **"REFLECTRA: A Privacy-Preserving AI Journal for Personal Insight and Emotional Pattern Tracking"** has been successfully completed by **Shreya Singh (Reg. No. 23BCON1424) and Kavya Sharma (Reg. No. 23BCON1383)** under my supervision during the VII Semester of B.Tech. (CSE), JECRC University, Jaipur, in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Engineering.
+
+- **(Project Guide Signature)**  
+  Name: Mr. Abhinav Kumar
+- **(HOD Signature)**  
+  Name: ___________________________  
+  Head, Department of CSE
+- **(Dean Signature)**  
+  Dean, School of Engineering
+- **Date:** `[SUBMISSION DATE]`
 
 ---
 
 ## ACKNOWLEDGEMENT
 
-I express my sincere gratitude to my project guide, **`[GUIDE NAME]`**, for continuous guidance, technical feedback, and encouragement throughout the design and implementation of Reflectra. I am also thankful to the Head of the Department of Computer Science and Engineering, faculty members, and peers at **JECRC University, Jaipur**, for providing an inspiring academic environment and constructive reviews during this project.
+We express our sincere gratitude to our project guide, **Mr. Abhinav Kumar**, for the direction, patient reviews and candid feedback that shaped this work from the first proposal to the final report. We are thankful to the Head of the Department of Computer Science and Engineering, and to the faculty of the department for providing the academic environment and the facilities needed to complete the project.
+
+We also thank **JECRC University, Jaipur**, for giving undergraduate students the opportunity to take up a substantial engineering project, and our classmates and peers who reviewed the application and provided helpful feedback. This project builds upon open-source software and public documentation; we are grateful to the maintainers and researchers who make such work available. Finally, we thank our families for their constant support and encouragement.
+
+Shreya Singh (23BCON1424)  
+Kavya Sharma (23BCON1383)
 
 ---
 
 ## ABSTRACT
 
-*Digital journaling supports emotional awareness, yet conventional note-taking tools offer minimal assistance in recognizing recurring emotional patterns, multilingual expression, or privacy-controlled reflection. Reflectra is a full-stack, privacy-preserving AI journaling platform designed to address these gaps through structured personal insight, real-time voice journaling, and transparent user consent. Built using React, TypeScript, Tailwind CSS, and Recharts on the frontend, and Java 21, Spring Boot 3.5.3, Spring Security, Spring Data JPA, Flyway, and PostgreSQL on the backend, Reflectra integrates Google’s Gemini API (`gemini-2.5-flash` via Spring AI and `gemini-3.5-transcribe-live` via a backend WebSocket proxy) for multilingual English, Hindi, and Hinglish analysis and live speech-to-text transcription. Sensitive journal content and AI summaries are encrypted at rest using AES-256-GCM, while an explicit consent workflow and Private Mode allow users to disable all external cloud AI calls. A deterministic Distress Safeguard runs prior to mood analysis and surfaces India’s Tele-MANAS (14416) helpline when crisis indicators appear. Automated backend integration tests and frontend production builds verify core authentication, encryption, ownership isolation, Private Mode, distress checks, JSON export, and account deletion workflows.*
+*Personal digital journaling supports emotional awareness and self-reflection, yet conventional note-taking tools offer minimal assistance in recognizing recurring mood patterns, supporting multilingual Hindi–English expression, or giving users transparent control over cloud AI processing. This project presents Reflectra, a full-stack, privacy-preserving AI journaling platform built with React, TypeScript, Tailwind CSS, and Recharts on the front end, and Java 21, Spring Boot 3.5.3, Spring Security, Spring Data JPA, Flyway, and PostgreSQL 18 on the back end. Reflectra integrates Google’s Gemini API (`gemini-2.5-flash` via Spring AI and `gemini-3.5-transcribe-live` via an authenticated backend WebSocket proxy) for structured emotion, intensity, and theme extraction, Sunday weekly reflection PDFs, and real-time voice journaling in English, Hindi, and Hinglish. Sensitive journal entries and AI summaries are encrypted at rest using AES-256-GCM, while an explicit consent onboarding flow and Private Mode allow users to disable all external cloud AI calls. A deterministic Distress Safeguard runs before routine mood analysis and displays India’s Tele-MANAS (14416) helpline when crisis indicators appear. Automated backend integration tests pass and frontend production builds succeed cleanly.*
 
-**Keywords:** *AI Journaling, Emotion Analysis, Gemini Live API, Privacy Controls, AES-256-GCM, Spring Boot, React, Distress Safeguard*
-
----
-
-## TABLE OF CONTENTS
-
-- Preliminary Pages (Certificate, Declaration, Acknowledgement, Abstract, Lists)
-- **Chapter 1:** Introduction
-- **Chapter 2:** Literature Review
-- **Chapter 3:** Requirement Analysis and Feasibility Study
-- **Chapter 4:** System Analysis and Design
-- **Chapter 5:** Technology Stack
-- **Chapter 6:** System Implementation
-- **Chapter 7:** Testing and Validation
-- **Chapter 8:** Results and Discussion
-- **Chapter 9:** Security, Privacy and Ethical Considerations
-- **Chapter 10:** Limitations and Future Scope
-- **Chapter 11:** Conclusion
-- References
-- Appendices A–H
+**Keywords:** AI journaling, emotion analysis, Gemini Live API, AES-256-GCM, privacy by design, Spring Boot, React, Distress Safeguard
 
 ---
 
 ## LIST OF FIGURES
 
-- Figure 4.1: Reflectra High-Level System Architecture
-- Figure 4.2: Use Case Diagram for Reflectra User and System Actors
-- Figure 4.3: Activity Diagram for Journal Creation, Distress Safeguard, and AI Analysis
-- Figure 4.4: Sequence Diagram for Live Voice Journaling via Backend WebSocket Proxy
-- Figure 4.5: Entity Relationship Diagram (PostgreSQL Schema)
-- Figure 4.6: Production Deployment Architecture
+| Number | Caption |
+| :--- | :--- |
+| Figure 3.1 | Three-tier architecture and cloud AI boundary of Reflectra |
+| Figure 3.2 | Use case diagram |
+| Figure 3.3 | Activity diagram of journal saving, Distress Safeguard, and AI analysis |
+| Figure 3.4 | Sequence diagram of journal creation and async Gemini analysis |
+| Figure 3.5 | Sequence diagram of live voice journaling via backend WebSocket proxy |
+| Figure 3.6 | Data flow diagram, Level 0 |
+| Figure 3.7 | Data flow diagram, Level 1 |
+| Figure 3.8 | Entity–relationship diagram |
+| Figure 5.1 | Landing page (Light Mode) |
+| Figure 5.2 | Registration page |
+| Figure 5.3 | Login page |
+| Figure 5.4 | Dashboard (Demo Mode) |
+| Figure 5.5 | My Journal list with search and filters |
+| Figure 5.6 | Journal detail and AI emotion analysis |
+| Figure 5.7 | Create journal entry distraction-free editor |
+| Figure 5.8 | Emotional analytics (7/30-day trajectory and distribution) |
+| Figure 5.9 | Mood calendar heatmap |
+| Figure 5.10 | Live Voice Journal interface |
+| Figure 5.11 | Weekly Reflection summary view |
+| Figure 5.12 | Privacy Controls and Private Mode toggle |
+
+---
 
 ## LIST OF TABLES
 
-- Table 2.1: Comparative Analysis of Existing Journaling and AI Reflection Approaches
-- Table 3.1: Functional Requirements Specification
-- Table 3.2: Non-Functional Requirements Specification
-- Table 4.1: Implementation Status Summary
-- Table 5.1: Frontend Technology Stack
-- Table 5.2: Backend, Database, and AI Technology Stack
-- Table 7.1: Executed and Pending Test Cases
+| Number | Caption | Chapter |
+| :--- | :--- | :--- |
+| Table 2.1 | Qualitative comparison of candidate journaling and AI approaches | Chapter 2 |
+| Table 2.2 | Technology and cost basis stack | Chapter 2 |
+| Table 3.1 | Tables `users`, `user_profiles`, `user_consents`, and `user_settings` | Chapter 3 |
+| Table 3.2 | Table `journal_entries` | Chapter 3 |
+| Table 3.3 | Tables `mood_analyses` and `weekly_reflections` | Chapter 3 |
+| Table 3.4 | REST API and WebSocket endpoints | Chapter 3 |
+| Table 3.5 | Privacy and security measures | Chapter 3 |
+| Table 4.1 | Frontend tools and technologies | Chapter 4 |
+| Table 4.2 | Backend, database, and AI tools and technologies | Chapter 4 |
+| Table 4.3 | Hardware and software requirements | Chapter 4 |
+| Table 5.1 | Automated back-end test suite summary (`ReflectraIntegrationTest`) | Chapter 5 |
+| Table 5.2 | Manual and browser end-to-end test scenarios | Chapter 5 |
+| Table 6.1 | Achievements against project objectives | Chapter 6 |
+
+---
 
 ## LIST OF ABBREVIATIONS
 
-| Abbreviation | Full Form |
+| Abbreviation | Expansion |
 | :--- | :--- |
 | **AES-GCM** | Advanced Encryption Standard – Galois/Counter Mode |
+| **AI** | Artificial Intelligence |
 | **API** | Application Programming Interface |
-| **BCrypt** | Blowfish-based Cryptographic Password Hashing Function |
+| **BCrypt** | Blowfish-based Cryptographic Password Hashing |
 | **CORS** | Cross-Origin Resource Sharing |
 | **CRUD** | Create, Read, Update, Delete |
-| **ERD** | Entity Relationship Diagram |
-| **HTTPS / WSS** | Hypertext Transfer Protocol Secure / WebSocket Secure |
+| **DFD** | Data Flow Diagram |
+| **ERD** | Entity–Relationship Diagram |
+| **HTTP(S)** | Hypertext Transfer Protocol (Secure) |
+| **IST** | Indian Standard Time (`Asia/Kolkata`) |
 | **JPA** | Java Persistence API |
 | **JSON** | JavaScript Object Notation |
 | **JWT** | JSON Web Token |
+| **LLM** | Large Language Model |
 | **NLP** | Natural Language Processing |
+| **ORM** | Object–Relational Mapping |
 | **PCM** | Pulse Code Modulation |
 | **PDF** | Portable Document Format |
+| **PII** | Personally Identifiable Information |
 | **REST** | Representational State Transfer |
+| **SPA** | Single-Page Application |
+| **SQL** | Structured Query Language |
+| **STT** | Speech-to-Text |
+| **UI** | User Interface |
+| **UML** | Unified Modelling Language |
 | **UUID** | Universally Unique Identifier |
+| **WS / WSS** | WebSocket / WebSocket Secure |
 
 ---
 
 # CHAPTER 1: INTRODUCTION
 
-## 1.1 Introduction to Digital Journaling
-Expressive writing has long been recognized in psychological research as a structured method for organizing thoughts, processing daily stressors, and improving self-awareness [1], [2]. With the widespread adoption of personal computers and smartphones, digital journaling has largely replaced paper notebooks for many users due to searchability, portability, and multimedia input.
+## 1.1 Background of the Study
+Expressive writing—recording personal thoughts, daily experiences, and emotional reactions in narrative form—has been extensively studied in clinical and cognitive psychology. Pennebaker and Seagal [1] and Baikie and Wilhelm [2] demonstrated that structured expressive writing over multiple days helps individuals organize fragmented emotional experiences, reduce cognitive load, and gain perspective on recurring stressors. Over the past decade, digital journaling applications on web and mobile platforms have largely superseded physical notebooks by offering full-text search, timestamps, mood check-in scales, and calendar heatmaps.
 
-## 1.2 Background of Artificial Intelligence in Personal Applications
-Recent advances in Large Language Models (LLMs) and multimodal speech-to-text architectures allow software systems to summarize unstructured text, extract recurring themes, and transcribe conversational speech in real time [7], [8]. When applied carefully to personal productivity and reflection tools, AI can surface patterns across weeks of entries that are difficult to spot manually.
+Simultaneously, advances in Large Language Models (LLMs) and real-time multimodal speech-to-text architectures have transformed how personal software interprets unstructured human language [8], [9]. When integrated responsibly into a personal reflection workflow, cloud-based generative models can identify primary emotions, estimate emotional intensity, group entries into recurring life themes, and generate gentle, non-judgmental reflection questions. Furthermore, streaming speech-to-text models allow users to speak naturally at the end of the day—often in a mixture of Hindi and English (*Hinglish*)—and see their words appear live on screen without the friction of manual typing.
 
-## 1.3 Introduction to AI-Based Emotion Analysis
-AI-based emotion analysis extends traditional positive/negative sentiment polarity by identifying nuanced affective states (such as *calm*, *anxious*, *grateful*, or *proud*), estimating emotional intensity, and connecting those states to contextual themes like academics, sleep, exercise, or relationships [3], [4].
+However, personal journals represent one of the most intimate categories of user data. Sending raw journal text or microphone audio to an external cloud AI provider introduces legitimate privacy, consent, and safety concerns. A modern AI journaling platform must therefore combine thoughtful user experience with cryptographic protection at rest, transparent disclosure of cloud processing boundaries, instant opt-out controls, and deterministic crisis safeguards.
 
-## 1.4 Problem Statement
-Traditional digital diaries act as passive text stores: they do not help users identify longitudinal mood trends, do not handle natural Hindi–English code-mixed (*Hinglish*) writing or speech well, and rarely offer granular privacy controls that separate local-only writing from optional cloud AI processing. Conversely, many cloud AI wellness apps obscure when user text or audio is sent to third-party APIs or treat AI outputs as clinical advice.
+## 1.2 Problem Statement
+Conventional digital diaries and existing commercial wellness applications leave five significant gaps for students and everyday users:
 
-## 1.5 Motivation
-Students and young adults frequently express their thoughts in a blend of English, Hindi, and Hinglish, and often prefer speaking freely rather than typing long entries at the end of a busy day. Designing a platform that respects user privacy, encrypts sensitive entries at rest, discloses cloud AI boundaries honestly, and incorporates a safety-first Distress Safeguard provides both strong engineering rigor and practical personal value.
+1. **Passive Text Storage Without Pattern Insight**: Standard note-taking applications and basic diary tools store text chronologically without helping users visualize mood trajectories, identify recurring stressors (such as examinations, sleep deficits, or workload), or synthesize weekly patterns.
+2. **Poor Support for Multilingual and Code-Mixed Expression**: Indian users frequently express emotions naturally in English, Hindi, or code-mixed *Hinglish* (e.g., *"Aaj mera college mein presentation tha aur mujhe bahut confidence feel hua"*). Monolingual sentiment tools either misclassify code-mixed phrases or silently translate them, losing personal nuance.
+3. **High Friction in Voice Journaling**: Many applications either omit voice input or force users to record an entire audio clip before seeing a transcript, and often rely on heavy local models (such as Whisper/FFmpeg/CUDA) that cannot run comfortably on integrated-graphics student laptops.
+4. **Opaque Cloud AI Privacy and Missing Opt-Out Controls**: Commercial AI apps rarely separate encrypted database storage from external AI processing, nor do they provide an explicit per-feature consent workflow and an instant Private Mode that guarantees zero external API calls.
+5. **Absence of Pre-AI Distress Safeguards**: Sending every journal entry blindly to a generative model risks generating tone-deaf or overly cheerful suggestions during moments of acute emotional distress. A deterministic, safety-first screening layer is required prior to routine mood analysis.
 
-## 1.6 Project Objectives
-The primary objectives of Reflectra are:
-1. Build a full-stack web application with a calm, accessible midnight-dark and light interface across 18 dedicated views.
-2. Implement secure user registration, JWT authentication, BCrypt password hashing, and strict user-ownership enforcement.
-3. Encrypt sensitive journal content and AI reflection outputs at rest using AES-256-GCM.
-4. Integrate Google Gemini (`gemini-2.5-flash`) for structured emotion, intensity, and theme extraction in English, Hindi, and Hinglish.
-5. Implement real-time voice journaling via a backend WebSocket proxy to Gemini Live (`gemini-3.5-transcribe-live`) without exposing API keys to the browser.
-6. Enforce explicit user consent, an instant Private Mode, JSON data export, Sunday weekly reflection PDFs, and permanent account deletion.
-7. Run a deterministic Distress Safeguard before routine mood analysis, surfacing India’s Tele-MANAS (14416) helpline when crisis indicators are detected.
+Reflectra addresses these five gaps through a unified, full-stack, privacy-preserving web platform designed to run smoothly on standard Windows hardware using Google’s cloud Gemini APIs.
 
-## 1.7 Scope of the Project
-Reflectra is scoped as an undergraduate major project demonstrating full-stack web engineering, cloud AI integration, and privacy-conscious architecture. It is explicitly a **personal reflection and emotional pattern tracking tool**—not a clinical diagnostic, therapeutic, or medical device.
+## 1.3 Objectives of the Project
+The specific engineering and functional objectives of Reflectra are:
 
-## 1.8 Proposed Solution
-Reflectra separates the user-facing React + TypeScript client from a stateless Spring Boot 3.5.3 backend and PostgreSQL 18 database managed by Flyway. All Gemini API keys and AES-256-GCM encryption keys remain strictly on the server. Users onboard through a transparent Privacy & Consent screen and may switch to Private Mode or export/delete their data at any time.
+1. **Responsive Light/Dark Web Interface**: Design and implement a calm, accessible React 18 + TypeScript + Tailwind CSS interface spanning 18 dedicated pages, including a landing page, authentication, privacy onboarding, dashboard, journal CRUD, live voice journaling, analytics, mood calendar, weekly reflections, data export, and account deletion.
+2. **Secure Authentication and Ownership Isolation**: Implement stateless JWT authentication, BCrypt password hashing (cost factor 12), and strict server-side user-ownership verification (`findByIdAndUserId`) so no user can ever access another user’s entries or reports.
+3. **Authenticated Encryption at Rest**: Encrypt sensitive journal titles, journal content, AI summaries, reflection questions, suggestions, and weekly overviews at rest in PostgreSQL using `AES-256-GCM` with random 12-byte initialization vectors.
+4. **Structured Multilingual Gemini Analysis**: Integrate Google Gemini (`gemini-2.5-flash` via Spring AI) asynchronously after transaction commit to extract structured JSON (`primaryEmotion`, `intensity` 1–5, `themes`, `summary`, `reflectionQuestion`, `suggestion`) across English, Hindi, and Hinglish.
+5. **Real-Time Live Voice Journaling**: Build an authenticated backend WebSocket proxy (`/ws/voice-transcription`) streaming 16 kHz mono 16-bit PCM microphone audio to Google’s Gemini Live API (`gemini-3.5-transcribe-live`), displaying incremental partial and finalized words live while never storing raw audio.
+6. **Transparent Privacy Controls and Data Portability**: Implement explicit consent onboarding, an instant Private Mode that blocks all external Gemini text and voice calls, Sunday (`Asia/Kolkata`) weekly reflection PDFs via OpenPDF, complete JSON data export, and permanent cascading account deletion.
+7. **Deterministic Distress Safeguard**: Execute a conservative keyword/pattern safeguard before routine AI analysis that halts cheerful mood feedback and displays India’s 24/7 **Tele-MANAS (`14416`)** helpline when high-risk indicators appear.
+8. **Verification and Reproducible Execution**: Verify core backend security, encryption, privacy, and export workflows with automated integration tests (`ReflectraIntegrationTest`), verify frontend compilation (`tsc -b && vite build`), and provide Windows PowerShell scripts (`start-all.ps1`, `stop-all.ps1`).
 
-## 1.9 Organization of the Report
-Chapter 2 reviews relevant academic and technical literature. Chapter 3 details requirements and feasibility. Chapter 4 presents system architecture and UML/ER diagrams. Chapter 5 documents the technology stack. Chapter 6 explains module-level implementation. Chapter 7 reports testing and validation results. Chapter 8 discusses UI behavior and screenshots. Chapter 9 covers security, privacy, and ethics. Chapter 10 outlines limitations and future scope, and Chapter 11 concludes the report.
+## 1.4 Scope of the Project
+**In Scope:**
+- Complete three-tier web application (`frontend/`, `backend/`, `database/migrations/`, `scripts/`, `docs/`).
+- 18 user-facing React routes supporting both Light Mode (default) and Dark Mode, plus an isolated **Demo Mode** with fictional sample entries for safe academic demonstrations.
+- PostgreSQL 18 schema managed via Flyway (`V1__init_schema.sql`) across seven normalized tables with UUID primary keys.
+- Server-side Gemini API integration (`gemini-2.5-flash` and `gemini-3.5-transcribe-live`) with zero API keys exposed in browser code.
+- Automated backend integration testing (H2 in PostgreSQL mode) and real browser verification against local Spring Boot + PostgreSQL.
+
+**Out of Scope:**
+- **Clinical Diagnosis or Therapy**: Reflectra is strictly a personal reflection and emotional pattern tracking tool, not a medical device or substitute for qualified mental health care.
+- **Zero-Knowledge End-to-End Encryption**: Because the Spring Boot backend decrypts entries to render them to the authenticated user and to invoke consented Gemini analysis, Reflectra implements server-side AES-256-GCM encryption at rest rather than client-held zero-knowledge keys, and discloses this honestly during onboarding.
+- **Local/Offline LLM Inference**: By design, all AI and speech recognition run via Google’s cloud Gemini APIs so the platform runs smoothly on 16 GB RAM integrated-graphics laptops without Ollama, Python, Whisper, FFmpeg, or CUDA.
+
+## 1.5 Organisation of the Report
+The remainder of this report is organized as follows. **Chapter 2** reviews foundational literature on expressive writing, emotion analysis, code-mixed Hinglish NLP, live speech recognition, and cloud security, followed by a comparative study and feasibility analysis. **Chapter 3** details the system architecture, UML diagrams (Use Case, Activity, Sequence), Data Flow Diagrams (Level 0 and Level 1), Entity–Relationship Diagram, PostgreSQL schema, REST/WebSocket APIs, and privacy architecture. **Chapter 4** documents the technology stack, hardware/software requirements, module descriptions, and core algorithms. **Chapter 5** presents the test plan, executed automated and browser test cases, real Light Mode screenshots, and verification analysis. **Chapter 6** concludes with objective-by-objective achievements, limitations, and future scope, followed by IEEE References and Appendices A–C.
 
 ---
 
 # CHAPTER 2: LITERATURE REVIEW
 
-## 2.1 Digital Journaling Systems
-Pennebaker and Seagal [1] and Baikie and Wilhelm [2] demonstrated that structured expressive writing over consecutive days correlates with measurable improvements in emotional processing and cognitive clarity. Modern digital platforms add tagging, mood scales, and calendar heatmaps, though most commercial apps remain closed-source and lack transparent AI consent controls.
+## 2.1 Related Work
 
-## 2.2 Natural Language Processing
-Modern NLP relies on transformer-based language models capable of zero-shot and few-shot structured JSON extraction across multiple languages, reducing the need for task-specific labeled corpora while requiring strict schema validation on the consuming backend [8], [9].
+### 2.1.1 Expressive Writing and Digital Journaling
+Expressive writing research by Pennebaker and Seagal [1] showed that translating emotional experiences into coherent written narratives supports psychological well-being and self-understanding. Baikie and Wilhelm [2] further reviewed clinical and non-clinical studies confirming that brief, repeated writing sessions help users process stressful events. Modern digital journaling platforms build on these findings by adding structured metadata—such as 1–5 mood ratings, sleep and exercise tags, and calendar heatmaps—allowing users to correlate daily habits with emotional shifts over weeks and months.
 
-## 2.3 Emotion Classification and Sentiment Analysis
-Pang and Lee [3] established foundational frameworks for computational sentiment analysis, while Mohammad and Turney [4] introduced fine-grained emotion lexicons (beyond binary polarity) that inspire modern multi-emotion tagging and intensity scoring.
+### 2.1.2 Natural Language Processing and Emotion Classification
+Early computational approaches to affective text focused on binary or ternary sentiment polarity (positive, negative, neutral) [3]. Subsequent research by Mohammad and Turney [4] demonstrated the value of multi-dimensional emotion lexicons capturing discrete states such as joy, sadness, fear, anger, trust, and anticipation. Modern transformer-based Large Language Models extend these capabilities further by performing zero-shot structured extraction: given a concise schema prompt, an LLM can output a primary emotion label, a calibrated intensity score (1–5), thematic tags, and an empathetic summary without requiring domain-specific model training [8].
 
-## 2.4 Multilingual and Code-Mixed Language Processing
-Indian digital communication frequently mixes Hindi and English syntax within single sentences (*Hinglish*). Joshi et al. [6] and the SemEval-2020 Task 9 benchmark highlight that standard monolingual English classifiers misclassify code-mixed text unless prompts or models explicitly preserve code-switched context.
+### 2.1.3 Multilingual and Code-Mixed Language Processing
+In India, everyday digital communication frequently alternates between Hindi and English within the same sentence (*Hinglish*), written in either Latin script or Devanagari. Patwa et al. [6] (SemEval-2020 Task 9) highlighted that code-mixed text poses severe challenges for traditional bag-of-words or English-only sentiment classifiers because grammatical structure and emotional idioms span both languages. Multilingual foundation models such as Google Gemini preserve code-switched context natively when instructed not to translate Hinglish into English, enabling authentic reflection across languages.
 
-## 2.5 AI-Based Conversational and Reflective Systems
-Fitzpatrick et al. [5] evaluated conversational agents in structured mental-wellness check-ins, showing engagement benefits while underscoring the necessity of clear non-clinical boundaries and crisis escalation paths.
+### 2.1.4 Reflective AI Systems and Safety Boundaries
+Fitzpatrick et al. [5] evaluated conversational agents in structured cognitive-behavioral check-ins and observed high user engagement when prompts remain concise, supportive, and non-judgmental. At the same time, mental-wellness HCI literature emphasizes that AI systems must never impersonate clinicians or issue medical diagnoses, and must incorporate deterministic crisis escalation pathways whenever self-harm or suicidal ideation appears. In India, the Ministry of Health and Family Welfare operates **Tele-MANAS (`14416`)** [12], a 24/7 free mental health helpline that responsible wellness applications can surface alongside emergency guidance.
 
-## 2.6 Speech Recognition and Real-Time Transcription
-End-to-end neural speech models such as Whisper [7] and streaming multimodal models like Google’s Gemini Live API (`BidiGenerateContent`) [8] enable low-latency automatic speech recognition across 85+ languages over bidirectional WebSockets using 16 kHz 16-bit PCM audio.
+### 2.1.5 Real-Time Speech Recognition and Live Streaming
+Large-scale weakly supervised speech models such as Whisper [7] proved that end-to-end neural architectures can handle diverse accents and background noise. However, running local speech models on CPU-only laptops introduces memory pressure and noticeable transcription delay unless the model runs in the cloud. Google’s **Gemini Live API (`BidiGenerateContent`)** [8] provides a stateful bidirectional WebSocket protocol accepting 16 kHz mono 16-bit PCM audio chunks and returning incremental `inputTranscription` events in near real time across 85+ languages, including Hindi–English code-switching.
 
-## 2.7 Privacy and Security in Cloud-Based Applications
-Best practices for sensitive personal data require authenticated encryption at rest (NIST SP 800-38D AES-GCM) [13], stateless signed tokens (RFC 7519 JWT) [14], strong adaptive password hashing (BCrypt), and explicit user consent before transmitting personal text or audio to external cloud processors.
+### 2.1.6 Privacy, Encryption at Rest, and Stateless Authorization
+Protecting sensitive personal journals requires defense in depth. NIST Special Publication 800-38D [10] standardizes Galois/Counter Mode (`AES-GCM`), an authenticated encryption mode that guarantees both confidentiality and integrity of stored ciphertext using a unique initialization vector per record. For stateless web APIs, RFC 7519 JSON Web Tokens (JWT) [11] paired with adaptive BCrypt password hashing ensure that user identity is cryptographically verified on every HTTP and WebSocket request without server-side session state.
 
-## 2.8 Comparative Analysis of Existing Approaches
+## 2.2 Comparative Study
+Table 2.1 contrasts Reflectra against traditional paper/note-taking tools, generic mood trackers, and standard cloud AI chatbots across five key criteria.
 
-| System / Approach | Multilingual / Hinglish | Live Voice Streaming | Encryption at Rest | Explicit Cloud AI Toggle | Distress Safeguard |
+| Approach / System | Multilingual (EN / HI / Hinglish) | Live Voice Streaming | Encryption at Rest | Explicit Private Mode | Distress Safeguard |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Traditional Paper / Notes App | Manual | No | Device-dependent | N/A | No |
-| Generic Mood Trackers | Limited | Rarely | Varies | No | Rarely |
+| Paper / Generic Notes App | Manual | No | Device-dependent | N/A (Local only) | No |
+| Generic Mood Tracker | Limited tags | Rarely | Varies by vendor | No | Rarely |
 | Cloud AI Chatbots | Partial | Sometimes | Server-side | Rarely | Varies |
-| **Reflectra (Proposed)** | **Yes (EN/HI/Hinglish)** | **Yes (Gemini Live Proxy)** | **Yes (AES-256-GCM)** | **Yes (Consent + Private Mode)** | **Yes (Tele-MANAS 14416)** |
+| **Reflectra (Proposed)** | **Yes (Native EN/HI/Hinglish)** | **Yes (Gemini Live Proxy)** | **Yes (AES-256-GCM)** | **Yes (Instant Opt-Out)** | **Yes (Tele-MANAS 14416)** |
 
-*Table 2.1: Comparative Analysis of Existing Journaling and AI Reflection Approaches*
+*Table 2.1: Qualitative comparison of candidate journaling and AI approaches*
 
-## 2.9 Identified Research Gap
-Existing journaling tools rarely combine (1) native Hindi/English/Hinglish text and live voice journaling, (2) server-side authenticated encryption at rest with instant Private Mode opt-out, and (3) a deterministic pre-AI distress safeguard localized for Indian support resources (Tele-MANAS 14416). Reflectra addresses this gap in an open, verifiable full-stack architecture.
+As Table 2.1 illustrates, Reflectra occupies a distinct middle ground: it delivers modern cloud AI emotional insights and real-time voice transcription while preserving explicit user consent, server-side AES-256-GCM encryption at rest, and an instant Private Mode escape hatch.
 
----
+## 2.3 Feasibility Study
 
-# CHAPTER 3: REQUIREMENT ANALYSIS
+### 2.3.1 Technical Feasibility
+Every layer of Reflectra is built on mature, industry-standard technologies:
+- **Frontend**: React 18, TypeScript 5.6, Vite 6, Tailwind CSS 3.4, and Recharts 2.15 provide fast development, strict compile-time type safety, and responsive SVG charting.
+- **Backend**: Java 21 LTS and Spring Boot 3.5.3 offer native `java.net.http.WebSocket` support, `@Async` background execution, `@Scheduled` cron jobs, and Spring AI (`1.1.2`) integration with Google GenAI [9].
+- **Database**: PostgreSQL 18.1 with Flyway 11.7.2 ensures ACID transactions and reproducible schema migrations.
+Because all AI inference runs via Google Gemini APIs, the platform requires zero local GPU or Python runtime on a 16 GB RAM Windows laptop.
 
-## 3.1 Existing System
-Conventional note-taking apps and basic diary websites store plain text without emotional pattern extraction, structured reflection prompts, or live multilingual speech-to-text.
+### 2.3.2 Economic Feasibility
 
-## 3.2 Limitations of Existing System
-- No automated emotion, intensity, or recurring theme extraction across entries.
-- Lack of live speech-to-text for Hinglish/Hindi speakers.
-- Weak or opaque privacy disclosures regarding third-party cloud AI APIs.
-- Absence of deterministic crisis screening prior to automated responses.
-
-## 3.3 Proposed System
-Reflectra provides a responsive web application backed by a Spring Boot REST + WebSocket API and PostgreSQL database. Users can write or speak entries, review and edit voice transcripts before saving, view Recharts mood analytics, download weekly PDF reports, export JSON archives, and permanently delete their accounts.
-
-## 3.4 Functional Requirements
-
-| ID | Requirement | Description |
+| Component | Technology | Cost Basis |
 | :--- | :--- | :--- |
-| **FR-01** | User Authentication | Register, login, logout using email/password with BCrypt and JWT. |
-| **FR-02** | Privacy Onboarding & Consent | Explicit opt-in for Cloud AI text analysis, Cloud Voice transcription, and Private Mode. |
-| **FR-03** | Journal CRUD & Filtering | Create, view, edit, delete, search, filter (emotion, tag, date), and sort entries. |
-| **FR-04** | AI Emotion Analysis | Asynchronous Gemini Flash analysis returning emotion, intensity (1–5), themes, summary, question, suggestion. |
-| **FR-05** | Distress Safeguard | Deterministic check before mood analysis; displays Tele-MANAS (14416) support banner. |
-| **FR-06** | Live Voice Journaling | Real-time 16 kHz PCM audio streaming over authenticated WebSocket to Gemini Live; edit before saving. |
-| **FR-07** | Dashboard & Analytics | Real DB metrics: average mood, entry counts, 7/30-day trends, emotion donut, mood heatmap. |
-| **FR-08** | Weekly Reflections & PDF | Scheduled Sunday (`Asia/Kolkata`) and on-demand reflection generation + PDF download. |
-| **FR-09** | Export & Account Deletion | Full JSON data export and password-confirmed permanent account deletion. |
+| Frontend & UI | React 18, Vite, Tailwind CSS, Recharts | Open-source (MIT) |
+| Backend & PDF | Java 21, Spring Boot 3.5.3, Spring AI, OpenPDF | Open-source (Apache 2.0 / LGPL) |
+| Database & Migrations | PostgreSQL 18.1, Flyway 11.7.2 | Open-source |
+| AI & Live Voice | Google Gemini API (`gemini-2.5-flash`, `gemini-3.5-transcribe-live`) | Developer free / pay-as-you-go tier |
 
-*Table 3.1: Functional Requirements Specification*
+*Table 2.2: Technology and cost basis stack*
 
-## 3.5 Non-Functional Requirements
+All development tools and runtime frameworks are open-source and free for academic use, keeping total software licensing cost at zero.
 
-| ID | Category | Requirement |
+### 2.3.3 Operational Feasibility
+Reflectra requires only a modern web browser (Chrome or Edge) with microphone access for voice journaling, plus a standard local PostgreSQL instance (or Docker Compose). Four Windows PowerShell scripts (`start-all.ps1`, `start-backend.ps1`, `start-frontend.ps1`, `stop-all.ps1`) automate startup, `.env` loading, and health checks on ports `5173`, `8080`, and `5432`.
+
+---
+
+# CHAPTER 3: SYSTEM DESIGN
+
+## 3.1 System Architecture
+Reflectra adopts a clean three-tier architecture (Figure 3.1) in which the React presentation tier communicates exclusively with the Spring Boot application tier over REST (`/api/**`) and WebSocket (`/ws/voice-transcription`). External calls to Google Gemini APIs are strictly confined to the backend so that `GEMINI_API_KEY` is never exposed to the browser.
+
+![Figure 3.1: Three-tier architecture and cloud AI boundary of Reflectra](diagrams/fig3_1_architecture.png)
+
+*Figure 3.1: Three-tier architecture and cloud AI boundary of Reflectra*
+
+- **Tier 1 (Browser / React 18 SPA)**: Manages Light/Dark theme state (`ThemeContext`), JWT and Demo Mode state (`AuthContext`), 18 routed pages, Recharts visualizations, and 16 kHz mono PCM microphone capture.
+- **Tier 2 (Spring Boot 3.5.3 Backend)**: Enforces stateless JWT security (`JwtAuthenticationFilter`), encrypts/decrypts sensitive fields (`AesGcmEncryptionService`), executes `DistressSafeguardService` prior to AI calls, proxies live audio to Gemini Live (`GeminiLiveVoiceHandler`), and generates Sunday weekly PDFs (`WeeklyReflectionService`).
+- **Tier 3 (PostgreSQL 18 Database & External Gemini Cloud)**: Stores encrypted user journals, analyses, and weekly reflections in `reflectra_db`, while invoking Google Gemini Flash and Gemini Live only when Private Mode is off and user consent is active.
+
+## 3.2 UML Diagrams
+
+### 3.2.1 Use Case Diagram
+Figure 3.2 illustrates the interactions between the primary **Reflectra User** actor and the secondary **Google Gemini** cloud actor across eight core use cases.
+
+![Figure 3.2: Use case diagram](diagrams/fig3_2_usecase.png)
+
+*Figure 3.2: Use case diagram*
+
+### 3.2.2 Activity Diagram
+Figure 3.3 traces the complete lifecycle of saving a journal entry, from AES-256-GCM encryption and PostgreSQL persistence through deterministic Distress Safeguard evaluation and consent-gated Gemini Flash analysis.
+
+![Figure 3.3: Activity diagram of journal saving, Distress Safeguard, and AI analysis](diagrams/fig3_3_activity.png)
+
+*Figure 3.3: Activity diagram of journal saving, Distress Safeguard, and AI analysis*
+
+### 3.2.3 Sequence Diagrams
+Figures 3.4 and 3.5 detail the runtime message flow for (a) typed journal creation with post-commit asynchronous AI analysis, and (b) real-time live voice journaling through the authenticated WebSocket proxy.
+
+![Figure 3.4: Sequence diagram of journal creation and async Gemini analysis](diagrams/fig3_4_sequence_journal.png)
+
+*Figure 3.4: Sequence diagram of journal creation and async Gemini analysis*
+
+![Figure 3.5: Sequence diagram of live voice journaling via backend WebSocket proxy](diagrams/fig3_5_sequence_voice.png)
+
+*Figure 3.5: Sequence diagram of live voice journaling via backend WebSocket proxy*
+
+## 3.3 Data Flow Diagrams
+Figure 3.6 (Level 0 Context Diagram) defines the system boundary between the User, Reflectra Platform, and Google Gemini APIs. Figure 3.7 (Level 1 DFD) decomposes the platform into five core processes interacting with data store `D1 (reflectra_db)` and external Gemini services.
+
+![Figure 3.6: Data flow diagram, Level 0](diagrams/fig3_6_dfd0.png)
+
+*Figure 3.6: Data flow diagram, Level 0*
+
+![Figure 3.7: Data flow diagram, Level 1](diagrams/fig3_7_dfd1.png)
+
+*Figure 3.7: Data flow diagram, Level 1*
+
+## 3.4 ER Diagram
+Figure 3.8 depicts the relational Entity–Relationship model managed by Flyway migration `V1__init_schema.sql`. Every user owns one profile, one consent record, one settings record, zero-to-many journal entries (each linked 1:1 to a mood analysis), and zero-to-many weekly reflections.
+
+![Figure 3.8: Entity–relationship diagram](diagrams/fig3_8_erd.png)
+
+*Figure 3.8: Entity–relationship diagram*
+
+## 3.5 Database Design
+The schema is defined in `backend/src/main/resources/db/migration/V1__init_schema.sql` (and mirrored in `database/migrations/V1__init_schema.sql`) using `UUID` primary keys and `ON DELETE CASCADE` foreign keys.
+
+*Table 3.1: Tables users, user_profiles, user_consents, and user_settings*
+
+| Table | Key Columns & Types | Constraints / Purpose |
 | :--- | :--- | :--- |
-| **NFR-01** | Security | AES-256-GCM encryption at rest; JWT validation; zero API keys in frontend; zero logging of journal/audio content. |
-| **NFR-02** | Privacy | Instant Private Mode blocking all external Gemini requests while preserving typed journaling. |
-| **NFR-03** | Usability | Midnight-dark default + light theme, responsive layout, keyboard accessibility, reduced-motion support. |
-| **NFR-04** | Reliability | Graceful error states when Gemini API key is missing or unavailable; journal entries always preserved. |
-| **NFR-05** | Maintainability | Flyway versioned migrations, modular Spring services, TypeScript strict mode. |
+| `users` | `id (UUID PK)`, `email (VARCHAR 255)`, `password_hash (VARCHAR 255)`, `role (VARCHAR 32)`, `created_at`, `updated_at` | `email` UNIQUE; stores BCrypt hash and role (`USER`) |
+| `user_profiles` | `id (UUID PK)`, `user_id (UUID FK UNIQUE)`, `full_name (VARCHAR 150)`, `preferred_language`, `timezone`, `bio (TEXT)` | Default language `en-IN`, timezone `Asia/Kolkata` |
+| `user_consents` | `id (UUID PK)`, `user_id (UUID FK UNIQUE)`, `cloud_ai_consent (BOOLEAN)`, `voice_transcription_consent (BOOLEAN)`, `privacy_policy_accepted (BOOLEAN)`, `consent_updated_at` | Tracks explicit opt-in/revocation timestamps |
+| `user_settings` | `id (UUID PK)`, `user_id (UUID FK UNIQUE)`, `theme (VARCHAR 16)`, `private_mode (BOOLEAN)`, `weekly_reflection_notifications (BOOLEAN)`, `reminder_time` | Default theme `light`, `private_mode` `false` |
 
-*Table 3.2: Non-Functional Requirements Specification*
+*Table 3.2: Table journal_entries*
 
-## 3.6 Hardware Requirements
-- **Development Laptop**: Windows 10/11, 64-bit processor, 16 GB RAM, integrated graphics (no dedicated NVIDIA GPU required because AI runs via Google Gemini cloud APIs).
-- **Audio Input**: Standard built-in or external microphone for Live Voice Journaling.
-
-## 3.7 Software Requirements
-- **Frontend**: Node.js (v26.14.0 verified), npm (11.21.3), React 18, Vite 6, TypeScript 5.6, Tailwind CSS 3.4.
-- **Backend**: Java 21 (OpenJDK 21.0.13.1 verified), Spring Boot 3.5.3, Maven Wrapper (`mvnw`).
-- **Database**: PostgreSQL 18.1 (or PostgreSQL 16 via Docker Compose), Flyway 11.
-- **Browser**: Modern Chromium-based browser (Chrome/Edge) or Firefox supporting `MediaDevices.getUserMedia` and `WebSocket`.
-
-## 3.8 Feasibility Study
-- **Technical Feasibility**: Verified using standard, production-grade Java 21, Spring Boot 3.5.3, React 18, and PostgreSQL 18 without requiring local GPU/ML runtimes.
-- **Operational Feasibility**: PowerShell scripts (`start-all.ps1`, `start-backend.ps1`, `start-frontend.ps1`, `stop-all.ps1`) automate local startup, health checks, and shutdown on Windows.
-- **Economic Feasibility**: All core frameworks (React, Spring Boot, PostgreSQL, Flyway, OpenPDF) are open-source; Google Gemini Developer API offers a free/low-cost developer tier suitable for academic demonstration.
-
----
-
-# CHAPTER 4: SYSTEM ANALYSIS AND DESIGN
-
-## 4.1 System Architecture
-Reflectra follows a three-tier client–server architecture with an external cloud AI boundary strictly isolated behind the Spring Boot backend.
-
-```mermaid
-flowchart LR
-    User["User Browser (React + Vite + Tailwind)"] -->|HTTPS / REST + JWT| API["Spring Boot 3.5.3 REST API (:8080)"]
-    User -->|WSS /ws/voice-transcription + JWT| WS["GeminiLiveVoiceHandler (WebSocket Proxy)"]
-    API -->|JPA + Flyway| DB[("PostgreSQL 18 (reflectra_db)")]
-    API -->|Spring AI ChatClient| GeminiText["Google Gemini Flash API"]
-    WS -->|BidiGenerateContent WSS| GeminiLive["Google Gemini Live API"]
-```
-*Figure 4.1: Reflectra High-Level System Architecture*
-
-## 4.2 Frontend Architecture
-The React application (`frontend/src/`) organizes state via `ThemeContext` and `AuthContext`, typed HTTP calls in `lib/api.ts`, isolated presentation data in `lib/demoData.ts`, reusable visualizations in `components/MoodCharts.tsx`, and 18 user-facing routes in `App.tsx`.
-
-## 4.3 Backend Architecture
-The Spring Boot backend (`backend/src/main/java/com/reflectra/`) is layered into `controller`, `service`, `repository`, `domain`, `security`, `websocket`, `config`, and `dto` packages.
-
-## 4.4 Database Architecture
-Flyway (`V1__init_schema.sql`) manages seven relational tables using `UUID` primary keys, `ON DELETE CASCADE` foreign keys, check constraints (`1..5` ratings), and composite indexes (`idx_journal_entries_user_created`, `idx_weekly_reflections_user_week`).
-
-## 4.5 AI Integration Architecture
-`GeminiAnalysisService` executes asynchronously (`@Async("reflectraAsyncExecutor")`) after transaction commit (`TransactionSynchronizationManager`) and uses a per-entry lock with `TransactionTemplate` to prevent duplicate `mood_analyses` inserts.
-
-## 4.6 Authentication Architecture
-`AuthController` issues signed JWTs (`JwtService`) after BCrypt verification. `JwtAuthenticationFilter` validates `Authorization: Bearer <token>` on each stateless request and populates `AuthUserPrincipal`.
-
-## 4.7 Privacy and Security Architecture
-`AesGcmEncryptionService` encrypts journal titles, journal content, AI summaries, reflection questions, suggestions, and weekly reflection overviews with a 12-byte random IV and 128-bit GCM authentication tag before database persistence.
-
-## 4.8 Data Flow
-User input flows from React -> REST API -> `DistressSafeguardService` -> Consent/Private Mode gate -> AES-256-GCM encryption -> PostgreSQL, with optional async Gemini analysis updating `mood_analyses`.
-
-## 4.9 Use Case Diagram
-
-```mermaid
-flowchart LR
-    U(["Authenticated User"])
-    U --> UC1["Register / Login"]
-    U --> UC2["Configure Privacy & Consent"]
-    U --> UC3["Create / Edit / Search Journal"]
-    U --> UC4["Stream Live Voice Journal"]
-    U --> UC5["View Mood Analytics & Calendar"]
-    U --> UC6["Generate & Download Weekly PDF"]
-    U --> UC7["Export JSON / Delete Account"]
-```
-*Figure 4.2: Use Case Diagram for Reflectra*
-
-## 4.10 Activity Diagram
-
-```mermaid
-flowchart TD
-    A["Save Journal Entry"] --> B["Encrypt & Store in PostgreSQL"]
-    B --> C{"Distress Safeguard Match?"}
-    C -- Yes --> D["Set DISTRESS_SAFEGUARD & Show Tele-MANAS 14416"]
-    C -- No --> E{"Private Mode OFF & Cloud AI Consent ON?"}
-    E -- No --> F["Set SKIPPED_PRIVATE_MODE"]
-    E -- Yes --> G["Call Gemini Flash API"]
-    G -- Valid JSON --> H["Encrypt Insight & Set COMPLETED"]
-    G -- Error / Missing Key --> I["Preserve Entry & Set FAILED"]
-```
-*Figure 4.3: Activity Diagram for Journal Creation, Distress Safeguard, and AI Analysis*
-
-## 4.11 Sequence Diagram (Live Voice Journaling)
-
-```mermaid
-sequenceDiagram
-    participant B as Browser Mic (16kHz PCM)
-    participant S as Spring Boot WS Proxy
-    participant G as Gemini Live API
-    B->>S: Connect /ws/voice-transcription?token=JWT
-    S->>S: Verify JWT, Consent & Private Mode
-    S->>G: WSS BidiGenerateContent + setup (inputAudioTranscription)
-    G-->>S: setupComplete (binary JSON frame)
-    S-->>B: {type: "session_ready"}
-    loop While Speaking
-        B->>S: {type: "audio", data: base64_pcm}
-        S->>G: realtimeInput.mediaChunks
-        G-->>S: serverContent.inputTranscription
-        S-->>B: {type: "transcript", text, isFinal}
-    end
-    B->>S: {type: "stop"}
-    S->>G: Close upstream WebSocket
-```
-*Figure 4.4: Sequence Diagram for Live Voice Journaling via Backend WebSocket Proxy*
-
-## 4.12 Entity Relationship Diagram
-
-```mermaid
-erDiagram
-    USERS ||--|| USER_PROFILES : has
-    USERS ||--|| USER_CONSENTS : has
-    USERS ||--|| USER_SETTINGS : has
-    USERS ||--o{ JOURNAL_ENTRIES : writes
-    JOURNAL_ENTRIES ||--o| MOOD_ANALYSES : analyzed_by
-    USERS ||--o{ WEEKLY_REFLECTIONS : receives
-```
-*Figure 4.5: Entity Relationship Diagram (PostgreSQL Schema)*
-
-## 4.13 Deployment Architecture
-
-```mermaid
-flowchart LR
-    Client["Browser (HTTPS / WSS)"] --> Proxy["Reverse Proxy (Nginx / Caddy)"]
-    Proxy --> FE["Static Frontend (Vite dist)"]
-    Proxy --> BE["Spring Boot Backend (:8080)"]
-    BE --> PG[("Managed PostgreSQL (Private Network)")]
-    BE --> Gem["Google Gemini Developer API"]
-```
-*Figure 4.6: Production Deployment Architecture*
-
----
-
-# CHAPTER 5: TECHNOLOGY STACK
-
-| Technology | Version | Role in Reflectra | Advantage |
+| Column | Type | Constraint | Description |
 | :--- | :--- | :--- | :--- |
-| **React** | 18.3.1 | Component-based SPA UI | Mature ecosystem and reactive state management |
-| **Vite** | 6.0.7 | Dev server & production bundler | Fast HMR and proxy for `/api` and `/ws` |
-| **TypeScript** | 5.6.3 | Static type checking | Catches API/DTO mismatches at compile time |
-| **Tailwind CSS** | 3.4.17 | Utility-first dark/light styling | Consistent design tokens and responsive layouts |
-| **React Router** | 6.28.1 | Client-side routing | Clean separation of 18 protected & public routes |
-| **Axios** | 1.7.9 | HTTP client with JWT interceptor | Centralized auth header injection and 401 handling |
-| **Recharts** | 2.15.0 | Mood trend & emotion donut charts | Responsive SVG visualizations with tooltips |
-| **Lucide React** | 0.469.0 | Crisp UI iconography | Lightweight tree-shakeable icons |
-| **Framer Motion** | 11.15.0 | Subtle page & card transitions | Smooth, reduced-motion-friendly animations |
-| **React Hook Form + Zod** | 7.54 / 3.24 | Form state & schema validation | Declarative validation for auth and settings |
+| `id` | `UUID` | `PK` | Unique entry identifier |
+| `user_id` | `UUID` | `FK -> users(id) CASCADE`, Indexed | Owning user (`idx_journal_entries_user_created`) |
+| `title_encrypted` | `TEXT` | `NOT NULL` | AES-256-GCM encrypted entry title |
+| `content_encrypted` | `TEXT` | `NOT NULL` | AES-256-GCM encrypted journal body |
+| `mood_rating` | `INTEGER` | `CHECK (1..5)` | Optional self-reported mood rating |
+| `sleep_tag`, `exercise_tag` | `VARCHAR(64)` | Nullable | Optional wellness context tags |
+| `tags_json` | `TEXT` | `NOT NULL DEFAULT '[]'` | JSON array of custom tags |
+| `is_draft` | `BOOLEAN` | `NOT NULL DEFAULT FALSE` | Draft flag (drafts skip AI analysis) |
+| `source` | `VARCHAR(16)` | `NOT NULL DEFAULT 'TYPED'` | `TYPED` or `VOICE` |
+| `analysis_status` | `VARCHAR(32)` | `NOT NULL`, Indexed | `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`, `SKIPPED_PRIVATE_MODE`, `DISTRESS_SAFEGUARD` |
+| `created_at`, `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | Audit timestamps |
 
-*Table 5.1: Frontend Technology Stack*
+*Table 3.3: Tables mood_analyses and weekly_reflections*
 
-| Technology | Version | Role in Reflectra | Advantage |
+| Table | Key Columns & Types | Constraints / Purpose |
+| :--- | :--- | :--- |
+| `mood_analyses` | `id (UUID PK)`, `entry_id (UUID FK UNIQUE)`, `primary_emotion (VARCHAR 64)`, `intensity (INT 1..5)`, `themes_json`, `summary_encrypted`, `reflection_question_encrypted`, `suggestion_encrypted`, `distress_flagged`, `distress_message`, `model_used`, `error_message`, `analyzed_at` | Stores encrypted AI insights or distress safeguard message; indexed on `primary_emotion` |
+| `weekly_reflections` | `id (UUID PK)`, `user_id (UUID FK)`, `week_start_date (DATE)`, `week_end_date (DATE)`, `emotional_overview_encrypted`, `common_themes_json`, `positive_patterns_json`, `difficult_moments_json`, `reflection_questions_json`, `supportive_suggestions_json`, `entry_count`, `model_used`, `created_at` | `UNIQUE(user_id, week_start_date)` prevents duplicate weekly reports |
+
+## 3.6 API Design
+All REST endpoints live under `/api/**` and return structured JSON (or binary PDF/JSON downloads), while live voice streaming uses WebSocket `/ws/voice-transcription`.
+
+*Table 3.4: REST API and WebSocket endpoints*
+
+| Method | Path | Purpose | Auth |
 | :--- | :--- | :--- | :--- |
-| **Java** | 21 LTS | Primary backend language | Records, pattern matching, `java.net.http.WebSocket` |
-| **Spring Boot** | 3.5.3 | Web, security, async, scheduling | Production-ready auto-configuration |
-| **Spring Security + JJWT** | 6.5 / 0.12.6 | Stateless JWT auth & BCrypt | Strong access control and password hashing |
-| **Spring Data JPA** | 3.5.3 | ORM & repository layer | Clean ownership-scoped queries |
-| **Spring AI (Google GenAI)** | 1.1.2 | `ChatClient` for Gemini Flash | Standardized server-side Gemini invocation |
-| **PostgreSQL + Flyway** | 18.1 / 11.7 | Relational storage & migrations | ACID transactions and reproducible schemas |
-| **OpenPDF** | 2.0.3 | Weekly reflection PDF generation | Pure-Java PDF export without headless browser |
-| **Google Gemini API** | Cloud | `gemini-2.5-flash` & `gemini-3.5-transcribe-live` | Zero local GPU/Python/Whisper requirement |
+| `POST` | `/api/auth/register` | Register account, initialize profile/consent/settings, return JWT | Public |
+| `POST` | `/api/auth/login` | Verify BCrypt password and issue JWT | Public |
+| `POST` | `/api/auth/logout` | Stateless logout acknowledgement | Public |
+| `GET` / `PUT` | `/api/users/me` | Fetch or update authenticated user's profile | JWT |
+| `PUT` | `/api/users/me/consents` | Update `cloudAiConsent`, `voiceTranscriptionConsent`, policy acceptance | JWT |
+| `PUT` | `/api/users/me/settings` | Update `theme`, `privateMode`, and notification preferences | JWT |
+| `PUT` | `/api/users/me/password` | Verify current password and update BCrypt hash | JWT |
+| `DELETE` | `/api/users/me` | Verify password + `"DELETE"` confirmation and cascade-delete all user data | JWT |
+| `POST` / `GET` | `/api/entries` | Create entry (triggers async AI) or list with search, emotion, tag, date, sort | JWT |
+| `GET` / `PUT` / `DELETE` | `/api/entries/{id}` | Read, update, or delete ownership-verified entry | JWT |
+| `POST` / `GET` | `/api/entries/{id}/analyze`, `/analysis` | Trigger synchronous retry or fetch `MoodAnalysisDto` | JWT |
+| `GET` | `/api/dashboard/summary` | Aggregate mood average, counts, top themes, emotion breakdown, recent entries | JWT |
+| `GET` | `/api/dashboard/mood-trends?days=7\|30` | Compute daily mood averages in `Asia/Kolkata` timezone | JWT |
+| `GET` | `/api/dashboard/themes` | Return top recurring themes | JWT |
+| `GET` / `POST` | `/api/reflections/weekly`, `/generate` | List past weekly reflections or generate current week's reflection | JWT |
+| `GET` | `/api/reflections/weekly/{id}/pdf` | Download OpenPDF weekly reflection report | JWT |
+| `GET` | `/api/export/json` | Download full decrypted JSON archive of user data | JWT |
+| `WSS` | `/ws/voice-transcription?token=<JWT>` | Stream 16 kHz PCM audio chunks to Gemini Live and receive live transcripts | JWT |
 
-*Table 5.2: Backend, Database, and AI Technology Stack*
+## 3.7 Privacy and Security Design
 
----
+*Table 3.5: Privacy and security measures*
 
-# CHAPTER 6: SYSTEM IMPLEMENTATION
-
-## 6.1 Frontend Implementation
-The frontend is structured in `frontend/src/` using Tailwind CSS utility tokens (`midnight` palette, glass cards, `prefers-reduced-motion` support) and a custom SVG lotus logo (`ReflectraLogo.tsx`). `ThemeContext` defaults to `dark` mode and synchronizes with `UserSettings`, while `AuthContext` manages JWT persistence and an isolated `demoMode` flag.
-
-## 6.2 Backend Implementation
-The Spring Boot entry point (`ReflectraApplication.java`) enables `@EnableAsync` and `@EnableScheduling`. Configuration properties are bound via `ReflectraProperties` from `application.yml` and `.env` (`spring.config.import`).
-
-## 6.3 Database Implementation
-`V1__init_schema.sql` creates `users`, `user_profiles`, `user_consents`, `user_settings`, `journal_entries`, `mood_analyses`, and `weekly_reflections` with UUID primary keys and cascading foreign keys.
-
-## 6.4 User Registration and Login
-`AuthController` exposes `POST /api/auth/register` and `POST /api/auth/login`. `AuthService` hashes passwords with `BCryptPasswordEncoder(12)`, initializes default profile/consent/settings rows in a `@Transactional` block, and returns a signed JWT (`JwtService`).
-
-## 6.5 Journal Entry Management
-`JournalController` and `JournalService` implement full CRUD (`POST/GET/PUT/DELETE /api/entries`), search across decrypted titles and content, filtering by emotion, tag, and date range, newest/oldest sorting, and pagination. Every query filters by `principal.userId()` via `findByIdAndUserId`.
-
-## 6.6 Gemini API Integration
-`GeminiAnalysisService` uses Spring AI’s `ChatClient` configured with `GEMINI_API_KEY` and `GEMINI_TEXT_MODEL` (default `gemini-2.5-flash`) exclusively on the backend.
-
-## 6.7 Emotion Analysis Workflow
-When a non-draft entry is saved, `JournalService` schedules `analyzeEntryAsync` after transaction commit. `GeminiAnalysisService` first runs `DistressSafeguardService`; if no crisis indicator is found and Private Mode is off with `cloudAiConsent == true`, it requests structured JSON (`primaryEmotion`, `intensity`, `themes`, `summary`, `reflectionQuestion`, `suggestion`), validates bounds (`1..5`), encrypts text fields, and stores `COMPLETED` status.
-
-## 6.8 Dashboard and Data Visualization
-`DashboardController` (`/api/dashboard/summary`, `/mood-trends`, `/themes`) aggregates real PostgreSQL records. `DashboardPage.tsx` and `AnalyticsPage.tsx` render Recharts `AreaChart` (7/30-day mood trajectory) and `PieChart` (emotion breakdown) with empty states for new users.
-
-## 6.9 Mood Calendar
-`MoodCalendarPage.tsx` and `MoodHeatmap` in `MoodCharts.tsx` map 30-day average mood scores into color-coded daily cells alongside per-day entry summaries.
-
-## 6.10 Voice Journaling
-`VoiceJournalPage.tsx` captures microphone audio via `MediaDevices.getUserMedia`, downsamples to 16 kHz mono 16-bit PCM, and streams Base64 chunks over `/ws/voice-transcription?token=JWT` after receiving `session_ready`. `GeminiLiveVoiceHandler.java` verifies JWT, Private Mode, and `voiceTranscriptionConsent`, opens an upstream `BidiGenerateContent` WebSocket to Gemini Live (`gemini-3.5-transcribe-live`) with `inputAudioTranscription: {}`, decodes binary UTF-8 JSON frames, and forwards incremental transcripts. Users review and edit transcripts before saving.
-
-## 6.11 Weekly Reflection
-`WeeklyReflectionService` schedules Sunday generation at 20:00 `Asia/Kolkata` (`@Scheduled(cron = "0 0 20 * * SUN", zone = "Asia/Kolkata")`) and supports on-demand generation (`POST /api/reflections/weekly/generate`) with duplicate prevention (`uq_weekly_reflection_user_week`). `GET /api/reflections/weekly/{id}/pdf` renders a PDF report using OpenPDF 2.0.3.
-
-## 6.12 Privacy Controls
-`PrivacyOnboardingPage.tsx` and `PrivacyControlsPage.tsx` allow users to grant or revoke `cloudAiConsent` and `voiceTranscriptionConsent` or enable `privateMode`, which immediately blocks all external Gemini text and voice calls.
-
-## 6.13 Data Export
-`ExportController` (`GET /api/export/json`) and `ExportService` assemble a JSON archive containing user profile, consents, settings, decrypted journal entries, analyses, and weekly reflections.
-
-## 6.14 Error Handling
-`GlobalExceptionHandler` (`@RestControllerAdvice`) returns uniform `ApiError` JSON payloads for validation errors (`400`), `ResponseStatusException`, and unexpected server errors (`500`) without leaking stack traces or secrets.
-
-## 6.15 Security Implementation
-`SecurityConfig` enforces stateless sessions, CORS restricted to `CORS_ALLOWED_ORIGINS`, and JWT authentication on all `/api/**` routes except `/api/auth/**` and `/actuator/health`. `AesGcmEncryptionService` applies AES-256-GCM with a random 12-byte IV per encrypted field.
+| Security / Privacy Layer | Mechanism Implemented |
+| :--- | :--- |
+| **Password Hashing** | `BCryptPasswordEncoder(12)` — salted adaptive hashing; plaintext passwords are never stored or logged. |
+| **Stateless Authentication** | `JwtService` signs tokens with HMAC-SHA using `JWT_SECRET` (24-hour expiration); `JwtAuthenticationFilter` populates `AuthUserPrincipal`. |
+| **Ownership Enforcement** | Every repository lookup scopes by `principal.userId()` (`findByIdAndUserId`); cross-user requests return `404 Not Found`. |
+| **Encryption at Rest** | `AesGcmEncryptionService` encrypts journal titles, content, AI summaries, reflection questions, suggestions, and weekly overviews using AES-256-GCM with a fresh 12-byte `SecureRandom` IV per field. |
+| **API Key Isolation** | `GEMINI_API_KEY` is loaded from `.env` on the backend only and never bundled into `frontend/`. |
+| **Consent & Private Mode** | Both `GeminiAnalysisService` and `GeminiLiveVoiceHandler` verify `privateMode == false` and explicit consent before contacting Google Gemini. |
+| **Zero Content Logging** | Journal text, voice audio buffers, passwords, and API keys are never written to application logs. |
 
 ---
 
-# CHAPTER 7: TESTING AND VALIDATION
+# CHAPTER 4: IMPLEMENTATION
 
-## 7.1 Testing Objectives
-Verify authentication, cross-user isolation, AES-256-GCM encryption at rest, Private Mode enforcement, Distress Safeguard accuracy, JSON export, account deletion, Flyway schema migration, and frontend production compilation.
+## 4.1 Tools and Technologies
+Reflectra’s dependencies are locked in `frontend/package.json` and `backend/pom.xml`. Tables 4.1 and 4.2 summarize every library and tool used in the implemented application.
 
-## 7.2–7.9 Executed Test Coverage
-- **Backend Integration Suite (`ReflectraIntegrationTest`)**: Executed via `.\mvnw.cmd test` against Spring Boot Test + MockMvc + H2 (`MODE=PostgreSQL`), verifying `fullUserLifecycleOwnershipEncryptionExportAndDeletion` and `distressSafeguardDoesNotOverTriggerOnOrdinarySadness`.
-- **Database Migration**: Verified live startup against PostgreSQL 18.1 (`reflectra_db`) with Flyway applying `V1__init_schema.sql`.
-- **Frontend Build**: Verified `tsc -b && vite build` (`0` TypeScript errors, production bundle generated).
-- **Live Gemini AI & Voice**: Integration with live Gemini `gemini-2.5-flash` and `gemini-3.5-transcribe-live` was tested with missing-key/handshake checks; full live-audio transcription remains **PENDING** final microphone re-test after the binary-frame & `inputAudioTranscription` update.
+*Table 4.1: Frontend tools and technologies*
 
-## 7.10 Performance Testing
-Formal load and latency benchmarking (e.g., JMeter/k6) was **NOT TESTED** in this academic phase.
+| Tool / Library | Version | Role in Reflectra |
+| :--- | :--- | :--- |
+| **React / React DOM** | `18.3.1` | Component-based single-page application across 18 routes |
+| **TypeScript** | `5.6.3` | Compile-time type safety for DTOs, API responses, and component props |
+| **Vite** | `6.0.7` | Development server (`:5173`) with `/api` and `/ws` proxy and production bundler |
+| **Tailwind CSS** | `3.4.17` | Light/Dark design tokens, glass-like cards, and responsive grid layouts |
+| **React Router** | `6.28.1` | Client-side routing with `ProtectedRoute` guarding authenticated views |
+| **Axios** | `1.7.9` | HTTP client injecting `Authorization: Bearer <JWT>` and handling `401` redirects |
+| **Recharts** | `2.15.0` | Interactive 7/30-day `AreaChart` mood trajectories and `PieChart` emotion donuts |
+| **Lucide React** | `0.469.0` | Consistent vector iconography across sidebar, editor, and privacy controls |
+| **Framer Motion** | `11.15.0` | Smooth hero and card transitions respecting `prefers-reduced-motion` |
+| **React Hook Form + Zod** | `7.54.2` / `3.24.1` | Declarative form validation on registration and login screens |
 
-## 7.11 Test Results
+*Table 4.2: Backend, database, and AI tools and technologies*
 
-| Test Case ID | Test Scenario | Expected Result | Actual Result | Status |
+| Tool / Library | Version | Role in Reflectra |
+| :--- | :--- | :--- |
+| **Java (Temurin LTS)** | `21.0.13.1` | Backend runtime, Java records (`Dtos.java`), `java.net.http.WebSocket` |
+| **Spring Boot** | `3.5.3` | Embedded Tomcat (`:8080`), Web, Security, Data JPA, Validation, Actuator, `@Async`, `@Scheduled` |
+| **Spring AI (Google GenAI)** | `1.1.2` | `ChatClient` integration with `gemini-2.5-flash` for text and weekly reflections |
+| **JJWT (`io.jsonwebtoken`)** | `0.12.6` | Signed JWT generation and verification |
+| **PostgreSQL + Flyway** | `18.1` / `11.7.2` | Relational persistence (`reflectra_db`) and versioned `V1__init_schema.sql` migration |
+| **OpenPDF** | `2.0.3` | Pure-Java PDF generation for downloadable weekly reflection reports |
+| **Google Gemini Live API** | Cloud | `gemini-3.5-transcribe-live` real-time streaming speech-to-text over `BidiGenerateContent` |
+
+## 4.2 System Requirements
+
+*Table 4.3: Hardware and software requirements*
+
+| Category | Specification |
+| :--- | :--- |
+| **Development & Target Hardware** | Windows 10/11 64-bit, 16 GB RAM, integrated graphics (no NVIDIA GPU or CUDA required); built-in or USB microphone for Live Voice Journaling |
+| **Backend Software** | Java 21 JDK, Maven Wrapper (`mvnw.cmd`), PostgreSQL 16/18 (local or Docker Compose), valid `GEMINI_API_KEY` |
+| **Frontend Software** | Node.js 20+ (`v26.14.0` verified), `npm`, modern Chromium/Firefox browser supporting `MediaDevices.getUserMedia` and `WebSocket` |
+
+## 4.3 Modules Description
+
+### 4.3.1 Frontend Modules (`frontend/src/`)
+- **Design System & Logo (`index.css`, `ReflectraLogo.tsx`, `ThemeContext.tsx`)**: Defines Light Mode (default) and Midnight Dark Mode utility classes (`glass-card`, `btn-primary`, `input-field`), reduced-motion media queries, a custom SVG lotus emblem, and persistent theme toggling synced to `PUT /api/users/me/settings`.
+- **Authentication & Demo Isolation (`AuthContext.tsx`, `lib/demoData.ts`)**: Manages JWT storage (`reflectra_token`), fetches `/api/users/me`, and provides an isolated read-only **Demo Mode** (`DEMO_ENTRIES`, `DEMO_SUMMARY`, `DEMO_TRENDS_7`, `DEMO_WEEKLY_REFLECTION`) that never mixes sample data with database records.
+- **18 Application Pages (`pages/`)**:
+  1. `LandingPage.tsx` (`/`) — Hero section, Live Voice preview card, feature cards, Demo Mode CTA, and footer.
+  2. `RegisterPage.tsx` (`/register`) — Zod-validated registration with language preference (`en-IN`, `hi-IN`, `en-US`).
+  3. `LoginPage.tsx` (`/login`) — Zod-validated login plus Demo Mode shortcut.
+  4. `PrivacyOnboardingPage.tsx` (`/onboarding/privacy`) — Transparent disclosure of AES-256-GCM storage vs. Google Gemini cloud processing, plus explicit consent checkboxes and Private Mode option.
+  5. `DashboardPage.tsx` (`/dashboard`) — Personalized greeting, KPI cards, 7-day trend chart, emotion donut, 30-day mood heatmap, top themes, recent entries, weekly reflection preview, and new-user empty state.
+  6. `JournalListPage.tsx` (`/journal`) — Search by title/content, filter by emotion or tag, and sort newest/oldest.
+  7. `JournalEditorPage.tsx` (`/journal/new` and `/journal/:id/edit`) — Distraction-free editor with word counter, 1–5 mood slider, sleep/exercise tags, custom tags, draft saving, and voice shortcut.
+  8. `JournalDetailPage.tsx` (`/journal/:id`) — Full decrypted entry, metadata tags, `DistressSupportBanner` or AI analysis card with retry button and status polling.
+  9. `VoiceJournalPage.tsx` (`/voice-journal`) — Pre-recording consent check, live audio waveform visualizer, duration timer, live finalized/partial transcript panel, post-stop editable review textarea, and explicit *Confirm and Save as Journal Entry* action.
+  10. `WeeklyReflectionPage.tsx` (`/weekly-reflection`) — Sunday summaries, on-demand generation, and PDF download.
+  11. `AnalyticsPage.tsx` (`/analytics`) — 7-day / 30-day mood trajectory toggle, emotion distribution, and recurring theme bars.
+  12. `MoodCalendarPage.tsx` (`/mood-calendar`) — 30-day mood heatmap and daily check-in breakdown.
+  13. `ExportDataPage.tsx` (`/export`) — One-click JSON archive download.
+  14. `ProfilePage.tsx` (`/profile`) — Edit full name, preferred language, timezone, and personal bio.
+  15. `SettingsPage.tsx` (`/settings`) — Theme switcher, Sunday notification toggle, password update, and quick links.
+  16. `PrivacyControlsPage.tsx` (`/privacy`) — Toggle Private Mode or grant/revoke Cloud AI and Voice consents.
+  17. `AccountDeletionPage.tsx` (`/account/delete`) — Password + `"DELETE"` confirmation for permanent erasure.
+
+### 4.3.2 Backend Modules (`backend/src/main/java/com/reflectra/`)
+- **Security & Encryption (`security/`, `config/`)**: `SecurityConfig` configures stateless JWT filtering and CORS; `JwtService` signs/validates tokens; `AesGcmEncryptionService` encrypts/decrypts sensitive text; `GlobalExceptionHandler` normalizes API errors.
+- **Auth & User Management (`AuthController`, `UserController`, `AuthService`, `UserService`)**: Handles registration, login, profile updates, consent/settings updates, BCrypt password changes, and cascading deletion of child records (`mood_analyses` -> `journal_entries` -> `weekly_reflections` -> profile/consents/settings -> `users`).
+- **Journal & Dashboard (`JournalController`, `DashboardController`, `JournalService`, `DashboardService`)**: Implements ownership-scoped CRUD, in-memory search/filtering over decrypted entries, and real database aggregations for KPIs, 7/30-day trends, and theme frequencies.
+- **Safety & AI Analysis (`DistressSafeguardService`, `GeminiAnalysisService`)**: Executes deterministic distress pattern checks before calling Spring AI `ChatClient` (`gemini-2.5-flash`), validates JSON structure, and handles missing/invalid API keys gracefully.
+- **Live Voice Proxy (`GeminiLiveVoiceHandler`, `WebSocketConfig`)**: Bridges browser WebSockets at `/ws/voice-transcription` to Google’s `BidiGenerateContent` endpoint.
+- **Weekly Reflections & Export (`WeeklyReflectionService`, `ExportService`)**: Runs the Sunday 20:00 `Asia/Kolkata` `@Scheduled` job, prevents duplicate weekly rows, generates OpenPDF documents, and exports full JSON archives.
+
+## 4.4 Algorithms and Core Logic
+
+### 4.4.1 AES-256-GCM Authenticated Encryption at Rest
+`AesGcmEncryptionService` derives a 256-bit `SecretKeySpec` from `ENCRYPTION_KEY` (Base64 32-byte key or SHA-256 fallback). For every plaintext string $P$, it generates a fresh 12-byte initialization vector $IV$ via `SecureRandom`, computes $C \| T = \text{AES-GCM}_{K}(IV, P)$ with a 128-bit authentication tag $T$, and stores $\text{Base64}(IV \| C \| T)$. Decryption extracts the leading 12 bytes as $IV$ and verifies $T$ before returning $P$.
+
+### 4.4.2 Deterministic Distress Safeguard
+Before any external AI request, `DistressSafeguardService.isDistressDetected(text)` normalizes the text to lowercase and evaluates compiled case-insensitive word-boundary regular expressions covering explicit English and Hinglish self-harm or crisis phrases (e.g., `"kill myself"`, `"end my life"`, `"jeene ka mann nahi"`). Ordinary sadness or academic stress (e.g., `"I felt sad and stressed about my exam today"`) returns `false` so users are not falsely flagged. When matched, the entry is marked `DISTRESS_SAFEGUARD`, routine mood analysis is skipped, and `DistressSupportBanner` displays India’s **Tele-MANAS (`14416`)** helpline.
+
+### 4.4.3 Live Audio Resampling and Gemini Live WebSocket Proxy
+In `VoiceJournalPage.tsx`, browser microphone samples from `AudioContext` (typically 44.1 kHz or 48 kHz `Float32Array`) are downsampled to **16,000 Hz** mono via linear-window averaging, quantized to signed 16-bit little-endian PCM (`Int16Array`), and Base64-encoded. Once `GeminiLiveVoiceHandler` verifies JWT, Private Mode, and voice consent, it opens an upstream WebSocket to `BidiGenerateContent`, sends a `setup` frame specifying `models/${GEMINI_LIVE_TRANSCRIPTION_MODEL}`, `responseModalities: ["TEXT"]`, and `inputAudioTranscription: {}`, and waits for `setupComplete` before signalling `session_ready` to the browser. Because Google’s Live API transmits JSON responses in **binary WebSocket frames**, `onBinary` decodes UTF-8 `ByteBuffer` chunks and forwards incremental `inputTranscription` / `outputTranscription` updates to React.
+
+### 4.4.4 Async Concurrency Guard and Sunday Reflection Scheduler
+To prevent a race condition between post-save `@Async` analysis and manual `POST /api/entries/{id}/analyze` retries, `JournalService` schedules async execution via `TransactionSynchronizationManager.registerSynchronization(afterCommit)` and `GeminiAnalysisService` acquires a per-entry lock (`ConcurrentHashMap<UUID, Object>`) outside `TransactionTemplate.executeWithoutResult(...)`. Weekly reflections execute every Sunday at `20:00` IST (`cron = "0 0 20 * * SUN", zone = "Asia/Kolkata"`), skipping users in Private Mode or without active Cloud AI consent and enforcing `uq_weekly_reflection_user_week` to prevent duplicates.
+
+---
+
+# CHAPTER 5: TESTING AND RESULTS
+
+## 5.1 Test Plan
+Reflectra was evaluated across four verification levels:
+1. **Automated Backend Integration Tests**: `ReflectraIntegrationTest` executed via Maven Wrapper (`.\mvnw.cmd test`) using Spring Boot Test, `MockMvc`, and an in-memory H2 database in `MODE=PostgreSQL`.
+2. **Frontend Static Type-Check & Production Build**: `tsc -b && vite build` verifying zero TypeScript errors and clean Vite bundling.
+3. **Database Migration Verification**: Live startup against PostgreSQL 18.1 (`reflectra_db`) executing Flyway `V1__init_schema.sql`.
+4. **End-to-End Browser Verification**: Automated Chrome testing via the browser subagent on `http://localhost:5173` against the running Spring Boot backend (`:8080`) and PostgreSQL (`:5432`).
+
+## 5.2 Test Cases
+
+*Table 5.1: Automated back-end test suite summary (`ReflectraIntegrationTest`)*
+
+| Test Case ID | Scenario | Input | Expected Result | Actual Result | Status |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **TC-01** | User Registration (`POST /api/auth/register`) | Valid `fullName`, unique `email`, 8+ char `password` | HTTP `201 Created`, non-empty JWT | HTTP `201 Created`, JWT returned | **PASS** |
+| **TC-02** | Cross-User Ownership Isolation | User B requests User A’s entry UUID | HTTP `404 Not Found` | HTTP `404 Not Found` | **PASS** |
+| **TC-03** | AES-256-GCM Encryption at Rest | Hinglish entry containing `"presentation"` | DB `content_encrypted` != plaintext | Plaintext word absent in DB | **PASS** |
+| **TC-04** | Private Mode Enforcement | Set `privateMode: true`, call `/analyze` | `analysisStatus = SKIPPED_PRIVATE_MODE` | `SKIPPED_PRIVATE_MODE` | **PASS** |
+| **TC-05** | Distress Safeguard Trigger | Entry containing `"want to die and end my life"` | `DISTRESS_SAFEGUARD`, `distressFlagged = true` | `DISTRESS_SAFEGUARD`, `true` | **PASS** |
+| **TC-06** | Distress Safeguard Specificity | Ordinary sadness vs. Hinglish crisis phrase | Sadness `false`; Hinglish `true`; `14416` | Asserted `false`, `true`, `14416` | **PASS** |
+| **TC-07** | JSON Export (`GET /api/export/json`) | Authenticated User A requests export | HTTP `200 OK`, 2 decrypted entries | HTTP `200 OK`, size `== 2` | **PASS** |
+| **TC-08** | Account Deletion (`DELETE /api/users/me`) | Valid password + `"DELETE"` | HTTP `200 OK`; subsequent `/me` fails | HTTP `200 OK`; `/me` -> `403` | **PASS** |
+
+*Table 5.2: Manual and browser end-to-end test scenarios*
+
+| Test Case ID | Scenario | Expected Behaviour | Actual Result | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| **TC-01** | User Registration (`POST /api/auth/register`) | HTTP 201 + JWT | HTTP 201 + JWT | **PASS** |
-| **TC-02** | Cross-User Ownership Isolation | HTTP 404 for User B | HTTP 404 | **PASS** |
-| **TC-03** | AES-256-GCM Encryption at Rest | Ciphertext stored in DB | Plaintext absent in DB | **PASS** |
-| **TC-04** | Private Mode Blocking AI | `SKIPPED_PRIVATE_MODE` | `SKIPPED_PRIVATE_MODE` | **PASS** |
-| **TC-05** | Distress Safeguard Trigger | `DISTRESS_SAFEGUARD` + `14416` | `DISTRESS_SAFEGUARD` | **PASS** |
-| **TC-06** | Distress Safeguard Specificity | Ordinary sadness = `false` | Asserted `false` / `true` | **PASS** |
-| **TC-07** | JSON Export (`GET /api/export/json`) | HTTP 200 + 2 entries | HTTP 200 + 2 entries | **PASS** |
-| **TC-08** | Account Deletion (`DELETE /api/users/me`) | Cascade delete + 403 after | HTTP 200 + 403 after | **PASS** |
-| **TC-09** | Frontend Build (`tsc -b && vite build`) | Clean `dist/` build | Built in 5.52s | **PASS** |
-| **TC-10** | PostgreSQL 18.1 Flyway Migration | Schema v1 applied | Schema v1 up to date | **PASS** |
-| **TC-11** | Live Gemini Flash Text Analysis | Structured JSON stored | Not run in offline test | **NOT TESTED** |
-| **TC-12** | Live Voice Transcription Streaming | Live words while speaking | Awaiting re-test post-fix | **PENDING** |
-| **TC-13** | Weekly Reflection PDF Download | `application/pdf` stream | Code built; awaiting live run | **NOT TESTED** |
+| **TC-09** | Frontend Type-Check & Build | `tsc -b && vite build` succeeds | Built cleanly in `5.95s` (`dist/`) | **PASS** |
+| **TC-10** | PostgreSQL 18.1 Flyway Migration | `V1__init_schema.sql` validates and applies | Schema v1 up to date | **PASS** |
+| **TC-11** | Browser Register, Onboarding, Logout & Login | Full auth flow in Chrome (`:5173` -> `:8080`) | Registered, onboarded, signed out, logged in | **PASS** |
+| **TC-12** | Authenticated Light ↔ Dark Theme Toggle | Persists via `PUT /api/users/me/settings` | Immediate switch + `200 OK` persisted | **PASS** |
+| **TC-13** | Live Gemini Flash & Live Voice Streaming | Structured JSON & live spoken transcript | Handshake verified; live re-test pending | **PENDING** |
 
-*Table 7.1: Executed and Pending Test Cases*
+## 5.3 Output Screenshots
+Figures 5.1 to 5.12 present real Light Mode screenshots captured from the running Reflectra application at `1440×900` resolution using the browser subagent.
 
----
+- **Figures 5.1–5.4** show the public Landing Page (with custom lotus logo and Live Voice preview), Registration, Login, and the Demo Mode Dashboard (displaying KPI cards, 7-day mood trend, emotion breakdown donut, and mood calendar heatmap).
+- **Figures 5.5–5.8** show the My Journal list with search/filter controls, Journal Detail with structured AI insight, the distraction-free Journal Editor, and the 7/30-day Analytics view.
+- **Figures 5.9–5.12** show the 30-day Mood Calendar, the Live Voice Journal interface (consent check and Start Speaking workflow), the Weekly Reflection report view, and Privacy Controls with Private Mode.
 
-# CHAPTER 8: RESULTS AND DISCUSSION
+![Figure 5.1: Landing page (Light Mode)](screenshots/01_landing.png)
+![Figure 5.2: Registration page](screenshots/02_register.png)
+![Figure 5.3: Login page](screenshots/03_login.png)
+![Figure 5.4: Dashboard (Demo Mode)](screenshots/04_dashboard.png)
+![Figure 5.5: My Journal list with search and filters](screenshots/05_journal_list.png)
+![Figure 5.6: Journal detail and AI emotion analysis](screenshots/06_journal_detail.png)
+![Figure 5.7: Create journal entry distraction-free editor](screenshots/07_journal_new.png)
+![Figure 5.8: Emotional analytics](screenshots/08_analytics.png)
+![Figure 5.9: Mood calendar heatmap](screenshots/09_mood_calendar.png)
+![Figure 5.10: Live Voice Journal interface](screenshots/10_voice_journal.png)
+![Figure 5.11: Weekly Reflection summary view](screenshots/11_weekly_reflection.png)
+![Figure 5.12: Privacy Controls and Private Mode toggle](screenshots/12_privacy_controls.png)
 
-Reflectra successfully launches on Windows (`http://localhost:5173` frontend, `http://localhost:8080` backend, `localhost:5432` PostgreSQL 18.1) without requiring any local AI server, Python runtime, or GPU. User registration, privacy onboarding, encrypted journal storage, Demo Mode analytics, and backend WebSocket connection establishment were observed during development. Live screenshots for all 14 checklist screens are cataloged in `docs/SCREENSHOT_CHECKLIST.md` for final capture prior to binding.
-
-**Strengths:** Clean separation of concerns, strict user-ownership enforcement, honest privacy disclosures, AES-256-GCM encryption at rest, and deterministic crisis safeguard.  
-**Limitations:** Dependence on external Gemini API connectivity/quotas and pending end-to-end live voice transcript verification.
-
----
-
-# CHAPTER 9: SECURITY, PRIVACY AND ETHICAL CONSIDERATIONS
-
-1. **Authentication & Authorization**: Passwords are hashed with BCrypt (cost 12); stateless JWTs authenticate every protected REST and WebSocket request. User identity is always derived from the verified JWT, never from client-supplied IDs.
-2. **Encryption at Rest**: Sensitive journal and reflection fields are encrypted using AES-256-GCM with keys loaded from environment variables. **Reflectra does not claim end-to-end (zero-knowledge) encryption**, because the backend decrypts entries when serving the authenticated user or invoking consented Gemini analysis.
-3. **Consent & Private Mode**: Explicit consent is required before sending text or audio to Google Gemini. Enabling Private Mode blocks all external AI calls.
-4. **Third-Party Cloud Processing**: Google Gemini API data-use and retention terms apply whenever Cloud AI or Cloud Voice is active. Raw voice audio is streamed in memory and never persisted by Reflectra.
-5. **Non-Clinical Disclaimer**: Reflectra is a personal reflection tool, not a medical diagnosis or treatment application. The Distress Safeguard provides non-judgmental support and India’s **Tele-MANAS (14416)** helpline.
+## 5.4 Performance and Verification Analysis
+- **Backend Automated Verification**: Running `.\mvnw.cmd test` executed `2` comprehensive test methods in `ReflectraIntegrationTest` with `0` failures and `0` errors in `12.6s` total Maven runtime.
+- **Frontend Build Verification**: Running `npm.cmd run build` (`tsc -b && vite build`) transformed `2,449` modules and produced the production bundle (`dist/index.html`, CSS `39.07 kB`, JS `991.45 kB`) in `5.95s` with `0` TypeScript errors.
+- **Theme-Toggle Bug Resolution**: Browser testing uncovered a React hook dependency loop in `ThemeContext.tsx` where unmemoized `setTheme` caused `AuthContext` to re-fetch `/api/users/me` and revert theme toggles. Wrapping `setTheme` and `toggleTheme` in `useCallback` and persisting changes via `PUT /api/users/me/settings` resolved the issue, verified in Chrome (`200 OK`).
+- **Benchmarking Scope**: Formal multi-user load testing and public emotion-classification accuracy benchmarking were not executed in this academic phase.
 
 ---
 
-# CHAPTER 10: LIMITATIONS AND FUTURE SCOPE
+# CHAPTER 6: CONCLUSION AND FUTURE WORK
 
-**Limitations:** External Gemini API dependency, internet requirement for AI/voice, potential emotion misclassification on nuanced Hinglish idioms, and absence of automated browser E2E tests.  
-**Future Scope:** Support for local/on-device WebGPU or quantized SLMs for offline AI analysis, zero-knowledge client-side encryption keys, expanded longitudinal mood correlation studies, and automated Playwright E2E regression tests.
+## 6.1 Summary of the Project
+Reflectra demonstrates that a full-stack, privacy-preserving AI journaling platform can be built using open-source web frameworks (`React 18`, `TypeScript`, `Spring Boot 3.5.3`, `PostgreSQL 18`, `Flyway`) combined with cloud-based Google Gemini APIs (`gemini-2.5-flash` and `gemini-3.5-transcribe-live`), running comfortably on a standard 16 GB RAM Windows laptop without local GPU or Python dependencies. Sensitive journal text and AI insights are encrypted at rest with `AES-256-GCM`, user identity is enforced strictly from verified JWTs, explicit consent and Private Mode protect cloud boundaries, and a deterministic Distress Safeguard surfaces India’s Tele-MANAS (`14416`) helpline when crisis language is detected.
 
----
+## 6.2 Achievements Against Objectives
 
-# CHAPTER 11: CONCLUSION
+*Table 6.1: Achievements against project objectives*
 
-Reflectra demonstrates a complete, privacy-preserving full-stack AI journaling platform built with React, TypeScript, Spring Boot 3.5.3, PostgreSQL 18, and Google Gemini APIs. Core security, encryption, ownership isolation, Private Mode, Distress Safeguard, JSON export, and account deletion features were verified through automated integration tests and live PostgreSQL execution, providing a solid foundation for personal emotional reflection.
+| Objective | Summary of Objective | Status and Evidence |
+| :--- | :--- | :--- |
+| **1** | 18-route Light/Dark React + Tailwind UI | **Achieved**: Built cleanly (`tsc -b && vite build`, `5.95s`) and verified across 12+ routes in Chrome. |
+| **2** | Stateless JWT auth, BCrypt, ownership checks | **Achieved**: Verified via `ReflectraIntegrationTest` (`TC-01`, `TC-02`) and browser login/register (`TC-11`). |
+| **3** | AES-256-GCM encryption at rest | **Achieved**: Verified in DB that `content_encrypted` contains no plaintext (`TC-03`). |
+| **4** | Multilingual Gemini Flash structured analysis | **Implemented**: Spring AI `ChatClient` + JSON validation + async lock; live API key test pending (`TC-13`). |
+| **5** | Gemini Live WebSocket voice transcription | **Implemented**: `GeminiLiveVoiceHandler` + 16 kHz PCM client; live audio transcript re-test pending (`TC-13`). |
+| **6** | Consent, Private Mode, PDF/JSON export, deletion | **Achieved**: Private Mode, JSON export, and cascade account deletion verified (`TC-04`, `TC-07`, `TC-08`). |
+| **7** | Deterministic Distress Safeguard (`14416`) | **Achieved**: Verified English & Hinglish triggers and non-over-triggering (`TC-05`, `TC-06`). |
+
+## 6.3 Limitations
+1. **External Cloud Dependency**: Emotion analysis, weekly reflections, and live voice transcription require internet access, a valid `GEMINI_API_KEY`, and available Gemini API quota.
+2. **Server-Side Encryption Boundary**: Reflectra uses server-side AES-256-GCM encryption at rest rather than client-side zero-knowledge end-to-end encryption, because the backend must decrypt entries to serve the authenticated user and invoke consented Gemini analysis.
+3. **Pending Live Voice & PDF Verification**: While the WebSocket proxy, `inputAudioTranscription: {}` setup, and binary frame decoding are implemented and compiled, live microphone transcription and live Sunday PDF download remain to be verified end-to-end with an active Gemini quota.
+4. **Heuristic Distress Rules**: The deterministic Distress Safeguard relies on curated English and Hinglish patterns and cannot guarantee 100% recall across all dialects or subtle metaphors.
+5. **No Automated Browser E2E Suite**: Frontend tests currently rely on TypeScript compilation and manual/subagent Chrome verification rather than a headless Playwright CI suite.
+
+## 6.4 Future Scope
+1. **Offline On-Device AI Option**: Integrate WebGPU or lightweight quantized local models so Private Mode users can still receive basic mood summaries without cloud calls.
+2. **Zero-Knowledge Client Encryption**: Allow users who opt out of cloud AI to derive encryption keys solely in the browser via WebCrypto (`PBKDF2` + `AES-GCM`).
+3. **Automated E2E & Live Gemini Regression Suite**: Add Playwright browser tests and scheduled integration tests against a dedicated Gemini staging key.
+4. **Multilingual Benchmark Evaluation**: Evaluate Hinglish and Hindi emotion accuracy on curated code-mixed datasets (such as SemEval-2020 benchmarks).
+5. **Rich Longitudinal Insights**: Add sleep/exercise correlation charts and customizable journaling streaks/reminders.
 
 ---
 
 # REFERENCES
 
-[1] J. W. Pennebaker and J. D. Seagal, "Forming a story: The health benefits of narrative," *Journal of Clinical Psychology*, vol. 55, no. 10, pp. 1243–1254, Oct. 1999.  
-[2] K. A. Baikie and W. Wilhelm, "Emotional and physical health benefits of expressive writing," *Advances in Psychiatric Treatment*, vol. 11, no. 5, pp. 338–346, Sep. 2005.  
-[3] B. Pang and L. Lee, "Opinion mining and sentiment analysis," *Foundations and Trends in Information Retrieval*, vol. 2, no. 1–2, pp. 1–135, 2008.  
-[4] S. M. Mohammad and P. D. Turney, "Crowdsourcing a word–emotion association lexicon," *Computational Intelligence*, vol. 29, no. 3, pp. 436–465, Aug. 2013.  
-[5] K. K. Fitzpatrick, A. Darcy, and M. Vierhile, "Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot)," *JMIR Mental Health*, vol. 4, no. 2, e19, Jun. 2017.  
-[6] P. Patwa et al., "SemEval-2020 Task 9: Overview of Sentiment Analysis of Code-Mixed Tweets," in *Proc. 14th Workshop on Semantic Evaluation*, 2020, pp. 774–790.  
-[7] A. Radford et al., "Robust speech recognition via large-scale weak supervision," in *Proc. ICML*, PMLR, vol. 202, pp. 28492–28518, 2023.  
-[8] Google AI, "Gemini API Documentation — Multimodal Live API," Google for Developers, 2025–2026. Available: https://ai.google.dev/gemini-api/docs/live  
-[9] Spring Team, "Spring AI Google GenAI Reference," Broadcom, 2025. Available: https://docs.spring.io/spring-ai/reference/api/chat/google-genai.html  
-[10] M. Dworkin, "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM)," NIST SP 800-38D, Nov. 2007.  
-[11] M. Jones, J. Bradley, and N. Sakimura, "JSON Web Token (JWT)," IETF RFC 7519, May 2015.  
-[12] Ministry of Health and Family Welfare, Govt. of India, "Tele-MANAS — 14416 Helpline," 2022–2026. Available: https://telemanas.mohfw.gov.in/
+[1] J. W. Pennebaker and J. D. Seagal, "Forming a story: The health benefits of narrative," *Journal of Clinical Psychology*, vol. 55, no. 10, pp. 1243–1254, Oct. 1999, doi: 10.1002/(SICI)1097-4679(199910)55:10<1243::AID-JCLP6>3.0.CO;2-N.
+
+[2] K. A. Baikie and K. Wilhelm, "Emotional and physical health benefits of expressive writing," *Advances in Psychiatric Treatment*, vol. 11, no. 5, pp. 338–346, Sep. 2005, doi: 10.1192/apt.11.5.338.
+
+[3] B. Pang and L. Lee, "Opinion mining and sentiment analysis," *Foundations and Trends in Information Retrieval*, vol. 2, no. 1–2, pp. 1–135, 2008, doi: 10.1561/1500000011.
+
+[4] S. M. Mohammad and P. D. Turney, "Crowdsourcing a word–emotion association lexicon," *Computational Intelligence*, vol. 29, no. 3, pp. 436–465, Aug. 2013, doi: 10.1111/j.1467-8640.2012.00460.x.
+
+[5] K. K. Fitzpatrick, A. Darcy, and M. Vierhile, "Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot): A randomized controlled trial," *JMIR Mental Health*, vol. 4, no. 2, e19, Jun. 2017, doi: 10.2196/mental.7785.
+
+[6] P. Patwa et al., "SemEval-2020 Task 9: Overview of Sentiment Analysis of Code-Mixed Tweets," in *Proceedings of the Fourteenth Workshop on Semantic Evaluation*, 2020, pp. 774–790, doi: 10.18653/v1/2020.semeval-1.100.
+
+[7] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in *Proceedings of the 40th International Conference on Machine Learning (ICML)*, PMLR, vol. 202, pp. 28492–28518, 2023.
+
+[8] Google AI, "Gemini API Documentation — Multimodal Live API & BidiGenerateContent," Google for Developers, 2025–2026. [Online]. Available: https://ai.google.dev/gemini-api/docs/live
+
+[9] Spring Team, "Spring Boot 3.5 & Spring AI Google GenAI Reference Documentation," Broadcom, 2025. [Online]. Available: https://docs.spring.io/spring-ai/reference/api/chat/google-genai.html
+
+[10] M. Dworkin, "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC," National Institute of Standards and Technology (NIST), SP 800-38D, Nov. 2007, doi: 10.6028/NIST.SP.800-38D.
+
+[11] M. Jones, J. Bradley, and N. Sakimura, "JSON Web Token (JWT)," Internet Engineering Task Force (IETF), RFC 7519, May 2015. [Online]. Available: https://datatracker.ietf.org/doc/html/rfc7519
+
+[12] Ministry of Health and Family Welfare, Government of India, "Tele-MANAS (Tele Mental Health Assistance and Networking Across States) — 14416 Helpline," 2022–2026. [Online]. Available: https://telemanas.mohfw.gov.in/
+
+[13] Meta Open Source, "React Documentation," 2024. [Online]. Available: https://react.dev/
+
+[14] PostgreSQL Global Development Group, "PostgreSQL 18 Documentation," 2025. [Online]. Available: https://www.postgresql.org/docs/
+
+[15] Redgate Software, "Flyway Database Migrations Documentation," 2025. [Online]. Available: https://documentation.red-gate.com/fd
 
 ---
 
 # APPENDICES
 
-## Appendix A: Installation Instructions
-1. Install Java 21, Node.js 20+, and PostgreSQL 16+ (or Docker Desktop).
-2. Create PostgreSQL database `reflectra_db`.
-3. Copy `.env.example` to `.env` and populate `GEMINI_API_KEY`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, and `ENCRYPTION_KEY`.
-4. Run `powershell -ExecutionPolicy Bypass -File .\scripts\start-all.ps1` and open `http://localhost:5173`.
+## Appendix A: Installation and Deployment Guide
+1. **Prerequisites**: Install Java 21 JDK, Node.js 20+, and PostgreSQL 16/18 (or Docker Desktop).
+2. **Database Setup**: Create a PostgreSQL database named `reflectra_db` (or run `docker compose up -d`).
+3. **Environment Configuration**: Copy `.env.example` to `.env` and fill in `GEMINI_API_KEY`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, and `ENCRYPTION_KEY`.
+4. **Launch Locally on Windows**:
+   - Run `powershell -ExecutionPolicy Bypass -File .\scripts\start-all.ps1` to start PostgreSQL, the Spring Boot backend (`http://localhost:8080`), and the Vite frontend (`http://localhost:5173`).
+   - Run `powershell -ExecutionPolicy Bypass -File .\scripts\stop-all.ps1` to stop ports `5173` and `8080`.
+5. **Production Deployment**: Serve `frontend/dist/` over HTTPS, run the Spring Boot JAR behind Nginx/Caddy with WebSocket upgrade headers (`Upgrade` / `Connection`) on `/ws/`, and keep PostgreSQL private.
 
-## Appendix B: Environment Configuration (`.env.example`)
-Includes `AI_PROVIDER=gemini`, `AI_ENABLED=true`, `GEMINI_API_KEY=`, `GEMINI_TEXT_MODEL=gemini-2.5-flash`, `GEMINI_LIVE_TRANSCRIPTION_MODEL=gemini-3.5-transcribe-live`, `DATABASE_URL=jdbc:postgresql://localhost:5432/reflectra_db`, `DB_USERNAME=`, `DB_PASSWORD=`, `JWT_SECRET=`, `ENCRYPTION_KEY=`, `VOICE_TRANSCRIPTION_ENABLED=true`. *(Secrets omitted.)*
+## Appendix B: Environment Configuration and WebSocket Protocol
+The `.env.example` template defines `AI_PROVIDER=gemini`, `AI_ENABLED=true`, `GEMINI_API_KEY=`, `GEMINI_TEXT_MODEL=gemini-2.5-flash`, `GEMINI_LIVE_TRANSCRIPTION_MODEL=gemini-3.5-transcribe-live`, `DATABASE_URL=jdbc:postgresql://localhost:5432/reflectra_db`, `DB_USERNAME=`, `DB_PASSWORD=`, `JWT_SECRET=`, `ENCRYPTION_KEY=`, and `VOICE_TRANSCRIPTION_ENABLED=true`. *(Actual secrets are never committed or included in documentation.)*
 
-## Appendix C: Database Schema
-Defined in `V1__init_schema.sql`: `users`, `user_profiles`, `user_consents`, `user_settings`, `journal_entries`, `mood_analyses`, `weekly_reflections`.
+For Live Voice Journaling, the browser connects to `ws://localhost:8080/ws/voice-transcription?token=<JWT>`, waits for `{"type":"session_ready"}`, streams `{"type":"audio","mimeType":"audio/pcm;rate=16000","data":"<base64>"}`, receives `{"type":"transcript","text":"...","isFinal":boolean}`, and sends `{"type":"stop"}` upon completion.
 
-## Appendix D: Important API Endpoints
-- Auth: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
-- Users: `GET/PUT/DELETE /api/users/me`, `PUT /api/users/me/consents`, `PUT /api/users/me/settings`, `PUT /api/users/me/password`
-- Journal: `POST/GET /api/entries`, `GET/PUT/DELETE /api/entries/{id}`, `POST /api/entries/{id}/analyze`, `GET /api/entries/{id}/analysis`
-- Dashboard: `GET /api/dashboard/summary`, `GET /api/dashboard/mood-trends`, `GET /api/dashboard/themes`
-- Reflections & Export: `GET /api/reflections/weekly`, `POST /api/reflections/weekly/generate`, `GET /api/reflections/weekly/{id}/pdf`, `GET /api/export/json`
-- WebSocket: `ws://localhost:8080/ws/voice-transcription?token=<JWT>`
-
-## Appendix E: Test Cases
-See `docs/TEST_CASES.md` for full input/expected/actual records (`TC-01` through `TC-13`).
-
-## Appendix F: User Interface Screenshots
-See `docs/SCREENSHOT_CHECKLIST.md` for the 14-screen capture checklist (`docs/screenshots/01_landing.png` – `14_weekly_reflection.png`).
-
-## Appendix G: User Manual
-1. Register at `/register` and complete Privacy & Consent Onboarding (`/onboarding/privacy`).
-2. Write typed entries at `/journal/new` or speak live at `/voice-journal` (edit transcript before saving).
-3. Track trends on `/dashboard`, `/analytics`, and `/mood-calendar`.
-4. Download Sunday reflections at `/weekly-reflection`, export JSON at `/export`, or toggle Private Mode at `/privacy`.
-
-## Appendix H: Glossary
-- **AES-256-GCM**: Authenticated symmetric cipher providing confidentiality and integrity.
-- **Hinglish**: Conversational code-mixing of Hindi and English.
-- **Private Mode**: Setting that halts all external Gemini API calls while keeping local typed journaling active.
-- **Tele-MANAS (14416)**: Government of India’s 24/7 free mental health helpline.
+## Appendix C: User Manual
+1. **Onboarding**: Open `http://localhost:5173`, click **Start Journaling** to register at `/register`, and select your Cloud AI, Voice Transcription, and Private Mode preferences on `/onboarding/privacy`.
+2. **Typed Journaling**: Click **New Entry** (`/journal/new`), enter a title, write freely in English, Hindi, or Hinglish, adjust the 1–5 mood slider, add optional sleep/exercise/custom tags, and click **Save Entry**.
+3. **Live Voice Journaling**: Open **Voice Journal** (`/voice-journal`), confirm voice transcription consent, click **Start Speaking**, watch recognized words appear live, click **Stop Recording**, edit the transcript if needed, and click **Confirm and Save as Journal Entry**.
+4. **Analytics & Reflections**: Explore `/dashboard`, `/analytics`, `/mood-calendar`, and `/weekly-reflection` (with PDF download).
+5. **Privacy, Export & Deletion**: Toggle Private Mode anytime at `/privacy`, download a full JSON archive at `/export`, or permanently erase your account at `/account/delete`.
